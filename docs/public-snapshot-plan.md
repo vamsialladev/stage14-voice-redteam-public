@@ -5,6 +5,8 @@
 > the export described below. The public repository's first commit is the license alone; the snapshot itself
 > arrives through a pull request whose CI (gitleaks included) must pass. Decisions 1 to 4 below were taken as
 > recommended; decision 5 (deploying the explorer) was not taken. Verification log row 49.
+> **Decision 5 taken on 2026-12-09:** the owner deployed the explorer from the public repository
+> (https://stage14-voice-explorer.streamlit.app/, no secrets). Verification log row 50.
 
 > Simulated client engagement, synthetic data. Prepared 2026-12-05 at the owner's request ("plan a public snapshot
 > repo with no sealed data"). **Nothing here has been run against GitHub, and no repository has been created.**

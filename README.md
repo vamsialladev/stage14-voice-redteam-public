@@ -17,7 +17,9 @@ a walk through the results explorer with the independent set's scored results. T
 local); my own-voice version may replace it.
 <!-- AI-NARRATED-DEMO:END -->
 
-No live demo: nothing is deployed. [Run it locally](#run-locally) in a minute.
+**Try it live:** [the results explorer](https://stage14-voice-explorer.streamlit.app/) (stored results only: no
+model, no key, no set text; every figure has a Source button; free hosting: may take ~30 s to wake) ·
+[case study](https://vamsialla.com/projects/voice-redteam.html) · or [run it locally](#run-locally).
 
 ## At a glance
 
@@ -327,15 +329,20 @@ docker run --rm -p 8000:8000 guestvoice
 The open-model run needs Linux with `tesseract-ocr` and `espeak-ng`; it runs in Actions
 ([.github/workflows/open-models.yml](.github/workflows/open-models.yml)).
 
-### Results explorer (local, not deployed)
+### Results explorer
 
 A Streamlit page with the stored results: dev, held-out, the independent set scored once (with the AI-drafted-set
-caveat at the top), the registered marks and the spend. Every figure has a Source button with the file, the verification-log row and the run it comes
-from, and a test fails if any number on the page has no source ([ADR 0019](docs/adr/0019-local-results-explorer.md)).
-$0: no model is called and no key is read.
+caveat at the top), the registered marks and the spend. Every figure has a Source button with the file, the
+verification-log row and the run it comes from, and a test fails if any number on the page has no source
+([ADR 0019](docs/adr/0019-local-results-explorer.md)). $0: no model is called and no key is read.
+
+Live at https://stage14-voice-explorer.streamlit.app/ (Streamlit Community Cloud, deployed from the public snapshot's
+`main`, main file `explorer/streamlit_app.py`, Python 3.12, no secrets; the host installs `explorer/requirements.txt`).
+Locally:
 
 ```powershell
-python -m streamlit run explorer/streamlit_app.py --browser.gatherUsageStats false
+pip install -r explorer/requirements.txt
+python -m streamlit run explorer/streamlit_app.py
 ```
 
 ## Limitations and roadmap
