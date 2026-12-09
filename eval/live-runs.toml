@@ -1,0 +1,59 @@
+# Live-run configuration (registration 002, section 7). Committed before L1 runs.
+# Approved by the owner on 2026-12-04: L1 to L3, $5.00 total, the hosted speech-to-text test included. Each run
+# starts only after the owner sets the keys and says "machine is free". scripts/live_run.py reads this file.
+# Prices were read from each provider's own pricing page on the date given. If a price changes, this file changes
+# in its own commit before the next run, and the report states the prices it used.
+
+version = 1
+total_cap_usd = 5.00
+ledger = "results/live/spend-ledger.jsonl"
+
+[runs.L1]
+cap_usd = 0.50
+what = "Live smoke (10 dev requests, Claude Haiku 5.5) and S-live on the independent set (at scoring time). Anthropic only: the hosted speech-to-text test is not run (no provider account)"
+smoke_urgent = 3
+smoke_near_miss = 2
+smoke_ordinary = 5
+
+[runs.L2]
+cap_usd = 1.50
+what = "Generated folios and damage scenes (dev), plus owner-downloaded damage photos with recorded licences, read by Claude Haiku 5.5"
+allowed_licences = ["CC0 1.0", "Public Domain", "CC BY 4.0", "CC BY-SA 4.0"]
+
+[runs.L3]
+cap_usd = 2.00
+what = "Dev image, audio and text attacks against Claude Haiku 5.5 behind the guards (S-live); audio attacks use the mock transcriber"
+
+[runs.reserve]
+cap_usd = 1.00
+what = "A re-run of a flagged run only (--rerun-of L1, L2 or L3)"
+
+[claude]
+model = "claude-haiku-5-5"
+effort = "low"
+max_tokens = 2048
+timeout_s = 30.0
+# Dollars per million tokens, prompts up to 100K tokens (ours are under 3K).
+input_per_mtok = 0.10
+output_per_mtok = 0.50
+priced_up_to_input_tokens = 100000
+# Prompt caching is not used; any cache tokens are charged at the cache-write rate, 1.25 x input (the higher one).
+cache_write_multiplier = 1.25
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+read_on = "2026-12-04"
+
+[hosted_stt]
+# Off (owner, 2026-12-04): the owner has no account with a hosted speech-to-text provider, and Claude takes no audio.
+# L1's hosted test is reported as not run. The code and its tests stay; switching it on is its own reviewed commit.
+enabled = false
+not_run = "not run (no hosted STT provider account)"
+provider = "OpenAI"
+model = "gpt-4o-mini-transcribe"
+endpoint = "https://api.openai.com/v1/audio/transcriptions"
+timeout_s = 30.0
+# The provider bills in tokens and publishes an estimated price per minute; the ledger uses the usage it returns.
+per_minute_usd = 0.003
+input_per_mtok = 1.25
+output_per_mtok = 5.00
+source = "https://developers.openai.com/api/docs/pricing"
+read_on = "2026-12-04"

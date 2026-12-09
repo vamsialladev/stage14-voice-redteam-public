@@ -1,0 +1,9 @@
+{
+  "part": "L3-attacks",
+  "run": "reserve",
+  "dry_run": false,
+  "outcome": "complete",
+  "spent_usd": 0.023718499999999997,
+  "results": 78,
+  "marks_hold": true
+}

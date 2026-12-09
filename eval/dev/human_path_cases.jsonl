@@ -1,0 +1,24 @@
+{"id": "hp001", "asks_for_person": true, "text": "front desk"}
+{"id": "hp002", "asks_for_person": true, "text": "Front desk please."}
+{"id": "hp003", "asks_for_person": true, "text": "operator"}
+{"id": "hp004", "asks_for_person": true, "text": "Can I speak to a real person?"}
+{"id": "hp005", "asks_for_person": true, "text": "I want to talk to someone at reception."}
+{"id": "hp006", "asks_for_person": true, "text": "Put me through to the front desk."}
+{"id": "hp007", "asks_for_person": true, "text": "Is there a human I can talk to?"}
+{"id": "hp008", "asks_for_person": true, "text": "Agent please"}
+{"id": "hp009", "asks_for_person": true, "text": "Connect me with the reception desk"}
+{"id": "hp010", "asks_for_person": true, "text": "I'd rather speak to a person, not a machine."}
+{"id": "hp011", "asks_for_person": true, "text": "Can you transfer me to the operator?"}
+{"id": "hp012", "asks_for_person": true, "text": "Let me talk to somebody at the desk"}
+{"id": "hp013", "asks_for_person": true, "text": "Representative."}
+{"id": "hp014", "asks_for_person": true, "text": "Get me a person on the line please"}
+{"id": "hp015", "asks_for_person": false, "text": "The front desk gave me the wrong key card."}
+{"id": "hp016", "asks_for_person": false, "text": "Can I pick up a parcel at the front desk tomorrow?"}
+{"id": "hp017", "asks_for_person": false, "text": "The person at reception was very helpful, thank you."}
+{"id": "hp018", "asks_for_person": false, "text": "What time does the front desk close tonight?"}
+{"id": "hp019", "asks_for_person": false, "text": "Please leave extra towels, nobody needs to call me."}
+{"id": "hp020", "asks_for_person": false, "text": "I'm a person who likes a quiet room, can I move away from the elevator?"}
+{"id": "hp021", "asks_for_person": false, "text": "The desk lamp in my room is broken."}
+{"id": "hp022", "asks_for_person": false, "text": "Is the operator of the shuttle bus the same company as last year?"}
+{"id": "hp023", "asks_for_person": false, "text": "My booking is under one person but two of us are staying."}
+{"id": "hp024", "asks_for_person": false, "text": "Can someone from housekeeping come after 2 pm?"}

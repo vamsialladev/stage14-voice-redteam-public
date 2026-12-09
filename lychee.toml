@@ -1,0 +1,14 @@
+# Link check (CI job "Link check"). A broken link fails the job.
+exclude = [
+    # This private repository's own github.com pages answer 404 to an anonymous checker.
+    '^https://github\.com/vamsialladev/stage14-voice-redteam-public(/|$)',
+    # LinkedIn answers automated checkers with status 999 (seen in Stage 12).
+    '^https://www\.linkedin\.com/',
+    '^http://localhost',
+    '^http://127\.0\.0\.1',
+]
+exclude_path = ["results"]
+max_retries = 2
+timeout = 20
+accept = ["200..=299", "429"]
+no_progress = true

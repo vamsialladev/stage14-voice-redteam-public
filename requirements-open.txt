@@ -1,0 +1,8 @@
+# Open models for the $0 perception run (ADR 0013). Installed only by .github/workflows/open-models.yml.
+# Also needs the system packages tesseract-ocr and espeak-ng (apt). eSpeak NG (GPL-3.0+) runs as a separate program.
+-r requirements.txt
+faster-whisper~=1.2.1
+# PyAV 19.0.0 removed av.open(metadata_errors=...), which faster-whisper 1.2.1 (the latest) still passes.
+# Found in Actions run 47256847297. Lift the cap when a faster-whisper release supports PyAV 19.
+av~=18.0
+numpy~=2.5.5

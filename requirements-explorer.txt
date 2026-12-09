@@ -1,0 +1,4 @@
+# The local results explorer (explorer/streamlit_app.py, ADR 0019). Not deployed. Pinned with ~= (patch updates only).
+# requirements-dev.txt includes this file, so CI renders every tab with Streamlit's AppTest.
+-r requirements.txt
+streamlit~=1.68.0

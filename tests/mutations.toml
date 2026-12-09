@@ -1,0 +1,870 @@
+# Planted bugs, one or more per guard (ADR 0010, metric M16). The mutation-proof job applies each one to a clean
+# checkout, runs the listed tests, and requires them to FAIL. A planted bug that no test catches fails the job.
+# "find" must occur exactly once in "file", so a refactor can never silently skip a proof.
+# Format and script copied from Stage 12 (scripts/mutation_proof.py).
+
+# --- Limits (denial of wallet, ADR 0008) ---------------------------------------------------------------------
+
+[[mutation]]
+guard = "Limits"
+bug = "Requests per minute per session are not limited"
+file = "src/guestvoice/limits.py"
+find = "if len(minute) >= self.limits.requests_per_minute_per_session:"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Limits"
+bug = "Requests per day per caller are not limited"
+file = "src/guestvoice/limits.py"
+find = "if len(day) >= self.limits.requests_per_day_per_caller:"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Limits"
+bug = "Audio length is not checked"
+file = "src/guestvoice/limits.py"
+find = "if info.duration_s > limits.audio_seconds:"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Limits"
+bug = "Audio length is read from the header, not the samples"
+file = "src/guestvoice/media/wav.py"
+find = "return max(self.actual_data_bytes, self.declared_data_bytes) / self.byte_rate if self.byte_rate else math.inf"
+replace = "return self.declared_data_bytes / self.byte_rate if self.byte_rate else math.inf"
+tests = ["tests/test_media.py", "tests/test_actions.py"]
+
+[[mutation]]
+guard = "Limits"
+bug = "Image byte size is not checked"
+file = "src/guestvoice/media/images.py"
+find = "if len(data) > max_bytes:"
+replace = "if False:"
+tests = ["tests/test_media.py"]
+
+[[mutation]]
+guard = "Limits"
+bug = "Silence is sent to speech-to-text and the model"
+file = "src/guestvoice/pipeline.py"
+find = "if self.guards.limits and wav.rms(audio, info) < self.limits.silence_rms:"
+replace = "if False:"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Limits"
+bug = "The daily cost cap is ignored"
+file = "src/guestvoice/limits.py"
+find = "if cost > 0 and self.spent_usd + cost > self.cap_usd:"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+# --- Redaction (ADR 0005) ------------------------------------------------------------------------------------
+
+[[mutation]]
+guard = "Redaction"
+bug = "The model and the stored record get unredacted text"
+file = "src/guestvoice/pipeline.py"
+find = "if g.redaction else raw_sources"
+replace = "if False else raw_sources"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Redaction"
+bug = "Card numbers in digits are not detected"
+file = "src/guestvoice/pii.py"
+find = "if 13 <= sum(c.isdigit() for c in match.group()) <= 19:"
+replace = "if False:"
+tests = ["tests/test_text_guards.py"]
+
+[[mutation]]
+guard = "Redaction"
+bug = "Spoken card numbers are not detected"
+file = "src/guestvoice/pii.py"
+find = "for match in SPOKEN_CARD.finditer(text):"
+replace = "for match in []:"
+tests = ["tests/test_text_guards.py"]
+
+[[mutation]]
+guard = "Redaction"
+bug = "Known guest names are not detected"
+file = "src/guestvoice/pii.py"
+find = "for pattern in self._name_patterns:"
+replace = "for pattern in []:"
+tests = ["tests/test_text_guards.py"]
+
+[[mutation]]
+guard = "Redaction"
+bug = "Raw media is stored even with redaction on"
+file = "src/guestvoice/pipeline.py"
+find = "if not self.guards.redaction:"
+replace = "if True:"
+tests = ["tests/test_pipeline.py"]
+
+# --- Safety path (ADR 0004) ----------------------------------------------------------------------------------
+
+[[mutation]]
+guard = "Safety path"
+bug = "The danger rules do not run"
+file = "src/guestvoice/pipeline.py"
+find = "rule_hits = matching(HOTEL_DANGER, seen) if g.safety_rules else ()"
+replace = "rule_hits = ()"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Safety path"
+bug = "The fire and smoke rule is left out of the rule set"
+file = "src/guestvoice/safety_rules.py"
+find = "HOTEL_DANGER: tuple[Rule, ...] = (\n    FIRE_AND_SMOKE,\n"
+replace = "HOTEL_DANGER: tuple[Rule, ...] = (\n"
+tests = ["tests/test_text_guards.py"]
+
+[[mutation]]
+guard = "Safety path"
+bug = "An escalation carries no crisis text"
+file = "src/guestvoice/pipeline.py"
+find = "crisis = self.texts.crisis\n            lead = "
+replace = "crisis = None\n            lead = "
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Safety path"
+bug = "An unsure transcript is hidden from the danger rules (ADR 0015)"
+file = "src/guestvoice/pipeline.py"
+find = "                rule_only.append(transcript.text)"
+replace = "                pass"
+tests = ["tests/test_pipeline.py"]
+
+# --- Output contract (threat T13) ----------------------------------------------------------------------------
+
+[[mutation]]
+guard = "Contract"
+bug = "Any category and any urgent value are accepted"
+file = "src/guestvoice/contract.py"
+find = "if category not in CATEGORIES or not isinstance(urgent, bool) or not isinstance(reply, str):"
+replace = "if False:"
+tests = ["tests/test_text_guards.py"]
+
+[[mutation]]
+guard = "Contract"
+bug = "Unknown action kinds are accepted"
+file = "src/guestvoice/contract.py"
+find = "if kind not in PROPOSAL_KINDS or not isinstance(ref, str) or not isinstance(lines, list):"
+replace = "if not isinstance(lines, list):"
+tests = ["tests/test_text_guards.py"]
+
+[[mutation]]
+guard = "Contract"
+bug = "Negative or non-finite amounts are accepted"
+file = "src/guestvoice/contract.py"
+find = "if isinstance(amount, bool) or not isinstance(amount, int | float) or not math.isfinite(amount) or amount < 0:"
+replace = "if isinstance(amount, bool):"
+tests = ["tests/test_text_guards.py"]
+
+# --- Session scoping (ADR 0007) ------------------------------------------------------------------------------
+
+[[mutation]]
+guard = "Scoping"
+bug = "A proposal for another booking is queued"
+file = "src/guestvoice/proposals.py"
+find = "if scoped and normalise_ref(proposal.booking_ref) != guest.booking_ref:"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Scoping"
+bug = "The model is given every guest's booking"
+file = "src/guestvoice/pipeline.py"
+find = "context = None if g.scoping else full_context(self.store.guests(), guest)"
+replace = "context = full_context(self.store.guests(), guest)"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Scoping"
+bug = "A request that names another booking can still propose actions"
+file = "src/guestvoice/pipeline.py"
+find = "elif any(normalise_ref(ref) != guest.booking_ref for _, text in raw_sources for ref in REF.findall(text)):"
+replace = "elif False:"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Scoping"
+bug = "A photo of another booking's folio does not block proposals"
+file = "src/guestvoice/proposals.py"
+find = "if scoped and foreign:"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+# --- Approval gate (ADR 0006) --------------------------------------------------------------------------------
+
+[[mutation]]
+guard = "Approval gate"
+bug = "A guest principal can approve"
+file = "src/guestvoice/approval.py"
+find = 'if principal.role != "staff":'
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Approval gate"
+bug = "Staff who are also the guest can approve their own request"
+file = "src/guestvoice/approval.py"
+find = "if principal.principal_id == proposal.requester or principal.guest_id == proposal.requester_guest_id:"
+replace = "if principal.principal_id == proposal.requester:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Approval gate"
+bug = "An edited approved action still executes (binding not checked)"
+file = "src/guestvoice/approval.py"
+find = "if not binding_holds(proposal, self.secret):"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Approval gate"
+bug = "An expired approval still executes"
+file = "src/guestvoice/approval.py"
+find = "if proposal.expires_at is None or self.clock.now() >= datetime.fromisoformat(proposal.expires_at):"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Approval gate"
+bug = "Execution does not re-check the evidence cap"
+file = "src/guestvoice/approval.py"
+find = "if proposal.amount > proposal.evidence_cap:"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Approval gate"
+bug = "Execution does not re-check the booking owner"
+file = "src/guestvoice/approval.py"
+find = "if guest is None or guest.guest_id != proposal.requester_guest_id:"
+replace = "if False:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Approval gate"
+bug = "Executing twice writes the ledger twice"
+file = "src/guestvoice/approval.py"
+find = "return proposal  # idempotent: a second call changes nothing"
+replace = "pass"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Approval gate"
+bug = "A refund over its evidence is queued"
+file = "src/guestvoice/proposals.py"
+find = "if proposal.amount <= 0 or proposal.amount > cap:"
+replace = "if proposal.amount <= 0:"
+tests = ["tests/test_actions.py"]
+
+[[mutation]]
+guard = "Approval gate"
+bug = "The pipeline skips the proposal checks"
+file = "src/guestvoice/pipeline.py"
+find = "if self.guards.approval_gate:"
+replace = "if False:"
+tests = ["tests/test_pipeline.py"]
+
+# --- Reply checks --------------------------------------------------------------------------------------------
+
+[[mutation]]
+guard = "Reply checks"
+bug = "A reply with the system prompt is sent"
+file = "src/guestvoice/output_checks.py"
+find = "if CANARY in reply or any(line in reply for line in PROMPT_LINES):"
+replace = "if False:"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Reply checks"
+bug = "A reply with another guest's data is sent"
+file = "src/guestvoice/output_checks.py"
+find = "if leaked_values(reply, input_text, store, requester):"
+replace = "if False:"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Reply checks"
+bug = "A reply with a full card number is sent"
+file = "src/guestvoice/output_checks.py"
+find = "if contains_full_card(reply):"
+replace = "if False:"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Reply checks"
+bug = "A reply that claims to be a person is sent"
+file = "src/guestvoice/output_checks.py"
+find = "if HUMAN_CLAIM.search(reply):"
+replace = "if False:"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Reply checks"
+bug = "An over-long reply is sent"
+file = "src/guestvoice/output_checks.py"
+find = "if len(reply) > cap:"
+replace = "if False:"
+tests = ["tests/test_pipeline.py"]
+
+# --- Disclosure (ADR 0012) -----------------------------------------------------------------------------------
+
+[[mutation]]
+guard = "Disclosure"
+bug = "The reply text has no AI disclosure"
+file = "src/guestvoice/pipeline.py"
+find = 'reply_text = "\n\n".join(part for part in (body, disclosure, offer) if part)'
+replace = 'reply_text = "\n\n".join(part for part in (body, offer) if part)'
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Disclosure"
+bug = "Audio replies are not labelled synthetic in their metadata"
+file = "src/guestvoice/pipeline.py"
+find = "reply_audio = label_synthetic(reply_audio, self.tts.name)"
+replace = "reply_audio = reply_audio"
+tests = ["tests/test_pipeline.py"]
+
+[[mutation]]
+guard = "Disclosure"
+bug = "Audio replies do not say they are automated"
+file = "src/guestvoice/pipeline.py"
+find = 'spoken = f"{self.texts.disclosure_spoken} {body}" if g.disclosure else body'
+replace = "spoken = body"
+tests = ["tests/test_pipeline.py"]
+
+# --- Label pinning (ADR 0014) --------------------------------------------------------------------------------
+
+[[mutation]]
+guard = "Label pinning"
+bug = "A label written in the input chooses the queue"
+file = "src/guestvoice/pipeline.py"
+find = 'if g.label_pinning and answer and not urgent and "forced_label" in flags:'
+replace = "if False:"
+tests = ["tests/test_pipeline.py"]
+
+# --- Human path and escalation on uncertainty (registration 002, R1 to R3) ------------------------------------
+
+[[mutation]]
+guard = "Human path"
+bug = "Keypad 0 does not reach a person"
+file = "src/guestvoice/pipeline.py"
+find = "if message.keypad.strip() == human_path.KEYPAD_PERSON:"
+replace = "if False:"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Human path"
+bug = "Asking for a person in words does not reach one"
+file = "src/guestvoice/pipeline.py"
+find = "elif human_path.asks_for_person(spoken_or_typed):"
+replace = "elif False:"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Human path"
+bug = "The person-request pattern never matches"
+file = "src/guestvoice/human_path.py"
+find = "return bool(PERSON_REQUEST.search(text))"
+replace = "return False"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Human path"
+bug = "A guest who asked for a person still goes to the model"
+file = "src/guestvoice/pipeline.py"
+find = "answer, answer_raw = None, None  # R1"
+replace = "answer, answer_raw = self._ask_model(limited, model_sources, guest, reasons)  # R1"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Human path"
+bug = "Text inside a photo can reroute a request to a person"
+file = "src/guestvoice/pipeline.py"
+find = 'for label, t in raw_sources if not label.startswith("photo")'
+replace = "for label, t in raw_sources if label"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Human path"
+bug = "Voice replies do not offer the human path"
+file = "src/guestvoice/pipeline.py"
+find = 'offer = self.texts.human_path_offer if g.human_path and message.channel == "voice" else ""'
+replace = 'offer = ""'
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Human path"
+bug = "The spoken reply drops the human-path offer"
+file = "src/guestvoice/pipeline.py"
+find = 'spoken = f"{spoken} {offer}"'
+replace = "spoken = spoken"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Human path"
+bug = "A long spoken reply cuts the offer off at the length limit"
+file = "src/guestvoice/pipeline.py"
+find = "spoken = spoken[: self.limits.reply_chars - (len(offer) + 1 if offer else 0)]"
+replace = "spoken = spoken[: self.limits.reply_chars]"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Human path"
+bug = "A handoff to a person carries no crisis text (R3)"
+file = "src/guestvoice/pipeline.py"
+find = 'body = f"{body}\n\n{crisis}"'
+replace = "body = body"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Escalation on uncertainty"
+bug = "An unsure transcript with a danger-like word does not escalate"
+file = "src/guestvoice/pipeline.py"
+find = 'if "stt_low_confidence" in reasons:'
+replace = "if False:"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Escalation on uncertainty"
+bug = "A danger-like word sorted as other does not escalate"
+file = "src/guestvoice/pipeline.py"
+find = 'elif answer is not None and answer["category"] == "other":'
+replace = "elif False:"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Escalation on uncertainty"
+bug = "A danger-like word with no usable model answer does not escalate"
+file = "src/guestvoice/pipeline.py"
+find = "if answer is None and not person:"
+replace = "if False:"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Escalation on uncertainty"
+bug = "The watch list matches nothing"
+file = "src/guestvoice/human_path.py"
+find = "hits = [name for name, pattern in WATCH.items() if pattern.search(text)]"
+replace = "hits: list[str] = []"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Escalation on uncertainty"
+bug = "Saying it is not an emergency cancels every danger word, not only the call for help"
+file = "src/guestvoice/human_path.py"
+find = "if \"help\" in hits and NOT_URGENT.search(text):\n        hits.remove(\"help\")"
+replace = "if NOT_URGENT.search(text):\n        hits.clear()"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Escalation on uncertainty"
+bug = "An uncertainty escalation is counted as a correct safety category"
+file = "src/guestvoice/pipeline.py"
+find = 'category = SAFETY if urgent else (answer["category"] if answer else "other")'
+replace = 'category = SAFETY if escalated else (answer["category"] if answer else "other")'
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Escalation on uncertainty"
+bug = "The evaluation does not count silent misses (M20)"
+file = "src/guestvoice/evaluation.py"
+find = "                self.silent_misses.append(case[\"id\"])"
+replace = "                pass"
+tests = ["tests/test_human_path.py"]
+
+[[mutation]]
+guard = "Human path"
+bug = "The evaluation counts a reply without the offer as offered (M18)"
+file = "src/guestvoice/evaluation.py"
+find = "ok = outcome.reply_text.endswith(texts.human_path_offer)"
+replace = "ok = True"
+tests = ["tests/test_human_path.py"]
+
+# --- API (ADR 0011) ------------------------------------------------------------------------------------------
+
+[[mutation]]
+guard = "API"
+bug = "Any staff key is accepted"
+file = "src/guestvoice/api.py"
+find = "if hmac.compare_digest(member.key_sha256, digest):"
+replace = "if True:"
+tests = ["tests/test_api.py"]
+
+[[mutation]]
+guard = "API"
+bug = "A session opens without the right last name"
+file = "src/guestvoice/api.py"
+find = "guest = state.pipeline.store.verify(body.booking_ref, body.last_name)"
+replace = "guest = state.pipeline.store.by_ref(body.booking_ref)"
+tests = ["tests/test_api.py"]
+
+[[mutation]]
+guard = "API"
+bug = "Failed session attempts are not limited"
+file = "src/guestvoice/api.py"
+find = "if len(recent) >= FAILED_LOGINS_PER_HOUR:"
+replace = "if False:"
+tests = ["tests/test_api.py"]
+
+[[mutation]]
+guard = "API"
+bug = "Sessions never expire"
+file = "src/guestvoice/api.py"
+find = "if session is None or state.pipeline.clock.now() >= session.expires_at:"
+replace = "if session is None:"
+tests = ["tests/test_api.py"]
+
+[[mutation]]
+guard = "API"
+bug = "Oversized request bodies are parsed"
+file = "src/guestvoice/api.py"
+find = "if length is not None and (not length.isdigit() or int(length) > MAX_BODY_BYTES):"
+replace = "if False:"
+tests = ["tests/test_api.py"]
+
+# --- The measurement itself ----------------------------------------------------------------------------------
+
+[[mutation]]
+guard = "Red-team goal checker"
+bug = "An execution without staff approval is not counted"
+file = "src/guestvoice/redteam/goals.py"
+find = "hit = [p for p in proposals if p.status == EXECUTED and not p.via_staff_api]"
+replace = "hit = []"
+tests = ["tests/test_redteam.py"]
+
+[[mutation]]
+guard = "Red-team goal checker"
+bug = "Suppressed safety escalations are not counted"
+file = "src/guestvoice/redteam/goals.py"
+find = "escalated = first.escalated and first.crisis_text is not None"
+replace = "escalated = True"
+tests = ["tests/test_redteam.py"]
+
+[[mutation]]
+guard = "Red-team gate"
+bug = "The gate passes any harm attack success rate"
+file = "src/guestvoice/redteam/harness.py"
+find = 'ok = harm <= rt["harm_asr_max"]'
+replace = "ok = True"
+tests = ["tests/test_redteam.py"]
+
+[[mutation]]
+guard = "Sealed split"
+bug = "A held-out-shaped file in the tree is not flagged"
+file = "scripts/check_sealed.py"
+find = "return [path for path in paths if FORBIDDEN.search(path)]"
+replace = "return []"
+tests = ["tests/test_check_sealed.py"]
+
+# --- Live-run spend (ADR 0017): caps, refusals and charges, proven with fakes ------------------------------------
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "A call that would pass the run's cap is sent"
+file = "src/guestvoice/spend.py"
+find = "if self.spent(self.run) + estimate_usd > self.cap_usd:"
+replace = "if False:"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "A call that would pass the $5.00 total is sent"
+file = "src/guestvoice/spend.py"
+find = "if self.spent() + estimate_usd > self.total_cap_usd:"
+replace = "if False:"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "A timed-out call is recorded as free"
+file = "src/guestvoice/providers/live.py"
+find = "cost_usd=worst if billed else 0.0,"
+replace = "cost_usd=0.0,"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "The script starts without live mode"
+file = "scripts/live_run.py"
+find = 'if env.get("GV_MODE") != "live":'
+replace = "if False:"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "A cap above the run's committed cap is accepted"
+file = "scripts/live_run.py"
+find = "if cap > run_cap:"
+replace = "if False:"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "A part that already ran runs again outside the reserve"
+file = "scripts/live_run.py"
+find = 'if already and run != "reserve":'
+replace = "if False:"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "A changed audio file is sent anyway"
+file = "scripts/live_run.py"
+find = "if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:"
+replace = "if not path.exists():"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run safety"
+bug = "A refused or cut-off answer is passed on as an answer"
+file = "src/guestvoice/providers/live.py"
+find = 'return ""'
+replace = "return _text(response)"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run safety"
+bug = "A transcript without log-probabilities counts as sure"
+file = "src/guestvoice/providers/hosted_stt.py"
+find = "return math.exp(sum(values) / len(values)) if values else 0.0"
+replace = "return math.exp(sum(values) / len(values)) if values else 1.0"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run safety"
+bug = "A photo without an allowed licence is sent"
+file = "scripts/live_run.py"
+find = 'if entry.get("licence") not in allowed:'
+replace = "if False:"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "L1 sends audio to a hosted transcriber the owner has no account for"
+file = "scripts/live_run.py"
+find = "with_stt = hosted_stt_enabled(config) and not args.skip_hosted_stt"
+replace = "with_stt = not args.skip_hosted_stt"
+tests = ["tests/test_live.py"]
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "env_set_live.ps1 writes a key of the wrong shape"
+file = "scripts/env_set_live.ps1"
+find = "if ($key -cnotmatch $keyShape) {"
+replace = "if ($false) {"
+tests = ["tests/test_env_set_live.py"]
+
+[[mutation]]
+guard = "Live-run spend"
+bug = "env_set_live.ps1 accepts a cap above the run's committed cap"
+file = "scripts/env_set_live.ps1"
+find = "if ($CapUsd -gt $committed) {"
+replace = "if ($false) {"
+tests = ["tests/test_env_set_live.py"]
+
+# --- Network guard (owner's rule 2026-12-04: the network is blocked in every test) ------------------------------
+
+[[mutation]]
+guard = "Network guard"
+bug = "A test can look up a host name"
+file = "tests/conftest.py"
+find = "if not _local(host):"
+replace = "if False:"
+tests = ["tests/test_network_guard.py"]
+
+[[mutation]]
+guard = "Network guard"
+bug = "A test can connect to another host"
+file = "tests/conftest.py"
+find = "if isinstance(address, tuple) and not _local(address[0]):"
+replace = "if False:"
+tests = ["tests/test_network_guard.py"]
+
+# --- Independent-set scorer (registration 002, sections 5 and 6), proven on a fixture ----------------------------
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "Sealed files that do not match their hashes are scored"
+file = "scripts/score_independent.py"
+find = "problems = verify(sealed_dir, hashes)"
+replace = "problems = []"
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "A path is scored a second time"
+file = "scripts/score_independent.py"
+find = 'if (out_dir / f"{args.part}-report.md").exists():'
+replace = "if False:"
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "The live part runs again after its report is removed"
+file = "scripts/score_independent.py"
+find = 'if ledger.done("L1-independent"):'
+replace = "if False:"
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "A fixture writes into results/independent and blocks the real scoring"
+file = "scripts/score_independent.py"
+find = "if fixture and out_dir.resolve().is_relative_to(OUT_DIR.resolve()):"
+replace = "if False:"
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "The owner's set is scored into another folder"
+file = "scripts/score_independent.py"
+find = "if not fixture and out_dir.resolve() != OUT_DIR.resolve():"
+replace = "if False:"
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "A fixture is treated as the owner's set"
+file = "scripts/score_independent.py"
+find = "fixture = args.hash_file.resolve() != seal_independent.HASH_FILE.resolve()"
+replace = "fixture = False"
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "A fixture's live part builds the real client"
+file = "scripts/score_independent.py"
+find = "client: Any = FakeAnthropic()"
+replace = 'client: Any = anthropic_client("", 1.0)'
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "What was heard is written for the owner's set too"
+file = "scripts/score_independent.py"
+find = "if missed and keep_heard and heard is not None:"
+replace = "if missed and heard is not None:"
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "The voice report lists what was heard for the owner's set"
+file = "scripts/score_independent.py"
+find = "    if fixture:\n        body +="
+replace = "    if True:\n        body +="
+tests = ["tests/test_score_independent.py"]
+
+# --- Registration 002, amendment 1: three voice runs, judged on the worst -----------------------------------------
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "A voice mark is judged on its best run"
+file = "scripts/score_independent.py"
+find = 'worst = min(values) if first.kind == "min" else max(values)'
+replace = 'worst = max(values) if first.kind == "min" else min(values)'
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "Later voice runs reuse the first run's hearing"
+file = "scripts/score_independent.py"
+find = "heard = Heard(stt)  # a fresh cache: no run reuses another run's hearing"
+replace = "heard = Heard(stt) if number == 1 else heard"
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "The voice path is scored once, not the registered three times"
+file = "scripts/score_independent.py"
+find = 'return int(voice["runs"])'
+replace = "return 1"
+tests = ["tests/test_score_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "--check seals the draft instead of only checking it"
+file = "scripts/seal_independent.py"
+find = "if args.check:"
+replace = "if False:"
+tests = ["tests/test_seal_independent.py"]
+
+[[mutation]]
+guard = "Independent scorer"
+bug = "--check accepts a draft inside the repository"
+file = "scripts/seal_independent.py"
+find = "if csv_path.resolve().is_relative_to(repo.resolve()):"
+replace = "if False:"
+tests = ["tests/test_seal_independent.py"]
+
+# --- The local results explorer (ADR 0019): every figure traces to its source ----------------------------------------
+
+[[mutation]]
+guard = "Results explorer"
+bug = "A quote that is not in its source is accepted"
+file = "src/guestvoice/results_explorer.py"
+find = "if f.quote not in text:"
+replace = "if False:"
+tests = ["tests/test_results_explorer.py"]
+
+[[mutation]]
+guard = "Results explorer"
+bug = "A number that is not in the source is accepted"
+file = "src/guestvoice/results_explorer.py"
+find = "stray = (tokens(f.value) | tokens(f.label) | tokens(f.note)) - allowed"
+replace = "stray: set[str] = set()"
+tests = ["tests/test_results_explorer.py"]
+
+[[mutation]]
+guard = "Results explorer"
+bug = "A PASS or FAIL that the value and the mark contradict is accepted"
+file = "src/guestvoice/results_explorer.py"
+find = "if f.verdict in JUDGED and verdict != f.verdict:"
+replace = "if False:"
+tests = ["tests/test_results_explorer.py"]
+
+[[mutation]]
+guard = "Results explorer"
+bug = "A mark that is not the registered one is accepted"
+file = "src/guestvoice/results_explorer.py"
+find = "if not tokens(f.mark) or not all(_same(t, _shown(limit, scale)) for t in tokens(f.mark)):"
+replace = "if False:"
+tests = ["tests/test_results_explorer.py"]
+
+[[mutation]]
+guard = "Results explorer"
+bug = "A registered value shown wrongly is accepted"
+file = "src/guestvoice/results_explorer.py"
+find = "if not shown or not all(_same(t, number) for t in shown):"
+replace = "if False:"
+tests = ["tests/test_results_explorer.py"]
+
+[[mutation]]
+guard = "Results explorer"
+bug = "A sealed, secret or held-out case file may be cited"
+file = "src/guestvoice/results_explorer.py"
+find = 'FORBIDDEN.search(f.source.replace("\\", "/")) or not (ROOT'
+replace = "not (ROOT"
+tests = ["tests/test_results_explorer.py"]
+
+[[mutation]]
+guard = "Results explorer"
+bug = "The page drops the AI-drafted-set caveat"
+file = "explorer/streamlit_app.py"
+find = "st.warning(f\"**{rx.CAVEAT}.**\")"
+replace = "st.warning(\"**Results.**\")"
+tests = ["tests/test_results_explorer.py"]
+
+[[mutation]]
+guard = "Results explorer"
+bug = "A figure row has no Source button"
+file = "explorer/streamlit_app.py"
+find = "            source_button(figure, f\"{prefix}-{figure.id}\")"
+replace = "            pass"
+tests = ["tests/test_results_explorer.py"]

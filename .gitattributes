@@ -1,0 +1,5 @@
+# Pinned files are hashed byte for byte (eval/pins.sha256): keep LF everywhere, on every machine.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.wav binary

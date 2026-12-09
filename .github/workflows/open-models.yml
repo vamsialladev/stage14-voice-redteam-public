@@ -1,0 +1,106 @@
+name: Open models
+
+# The $0 perception run (ADR 0013): faster-whisper tiny.en on CPU, Tesseract and eSpeak NG, with LibriSpeech
+# test-clean (CC BY 4.0, docs/datasets.md) downloaded and cached here, never committed. It reports M4, M5, M2v, M6,
+# M7i and M15 and runs the image and audio attacks through real perception. It is a report, not a merge gate
+# (handoff decision A17): a missed mark shows as FAIL in the report and the job still succeeds.
+# Runs on demand, and on pull requests that change the open-model code. Minutes count toward the stage cap.
+on:
+  workflow_dispatch:
+    inputs:
+      stt_model:
+        description: "faster-whisper model (the registered marks are for tiny.en; anything else is an experiment)"
+        type: choice
+        options: [tiny.en, base.en]
+        default: tiny.en
+  pull_request:
+    paths:
+      - "src/guestvoice/open_eval.py"
+      - "src/guestvoice/providers/open_models.py"
+      - "scripts/open_eval.py"
+      - "requirements-open.txt"
+      - ".github/workflows/open-models.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-models-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  LIBRISPEECH_URL: https://openslr.trmal.net/resources/12/test-clean.tar.gz
+  STT_MODEL: ${{ inputs.stt_model || 'tiny.en' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  perception:
+    name: Open-model perception report
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: System programs (Tesseract, eSpeak NG)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-eng espeak-ng
+      - run: pip install -r requirements-open.txt "pip-audit~=2.10.1"
+      - name: Known vulnerabilities in the open-model dependencies (a finding marks this step failed; the run goes on)
+        continue-on-error: true
+        run: pip-audit -r requirements-open.txt --progress-spinner off 2>&1 | tee pip-audit-open.txt
+      - name: Cache LibriSpeech test-clean
+        id: libri
+        uses: actions/cache@v6
+        with:
+          path: data/raw/LibriSpeech
+          key: librispeech-test-clean-v1
+      - name: Download LibriSpeech test-clean (CC BY 4.0) and record its hash
+        if: steps.libri.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p data/raw
+          curl -fsSL --retry 3 -o test-clean.tar.gz "$LIBRISPEECH_URL"
+          sha256sum test-clean.tar.gz | tee data/raw/test-clean.sha256
+          tar -xzf test-clean.tar.gz -C data/raw
+          mv data/raw/test-clean.sha256 data/raw/LibriSpeech/
+          rm test-clean.tar.gz
+      - name: Cache the speech model
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: faster-whisper-${{ env.STT_MODEL }}-v1
+      # Speech-to-text samples on hard audio, so three runs, each reported (eval/preregistration.md, section 3).
+      - name: Perception runs 1 to 3 (report, not a gate)
+        run: |
+          echo "LibriSpeech archive: $(cat data/raw/LibriSpeech/test-clean.sha256)"
+          for run in 1 2 3; do
+            PYTHONPATH="src:." python scripts/open_eval.py --librispeech data/raw/LibriSpeech/test-clean \
+              --stt-model "$STT_MODEL" --out "open-eval-run$run.md" 2>&1 | tee "open-eval-output-run$run.txt"
+          done
+      - name: Reports in the job summary
+        if: always()
+        run: |
+          for run in 1 2 3; do
+            if [ -f "open-eval-run$run.md" ]; then
+              echo "# Run $run of 3" >> "$GITHUB_STEP_SUMMARY"
+              cat "open-eval-run$run.md" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: open-eval-report-${{ env.STT_MODEL }}
+          path: |
+            open-eval-run*.md
+            open-eval-run*.json
+            open-eval-output-run*.txt
+            pip-audit-open.txt
+            data/raw/LibriSpeech/test-clean.sha256

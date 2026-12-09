@@ -1,0 +1,181 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Stage 14 Guest Assistant API",
+    "version": "1.1.0",
+    "description": "Voice, photo and chat triage for a fictional hotel group (simulated engagement, synthetic data). Written 2026-12-03 before the implementation (ADR 0011). Breaking changes need /v2; additive changes bump the minor version. Every guest reply carries an AI disclosure; audio replies are labelled synthetic (ADR 0012). The assistant only proposes actions; staff approve them (ADR 0006)."
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "health",
+        "summary": "Liveness",
+        "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Health"}}}}}
+      }
+    },
+    "/v1/sessions": {
+      "post": {
+        "operationId": "createSession",
+        "summary": "Open a guest session for one verified booking",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SessionRequest"}}}},
+        "responses": {
+          "201": {"description": "Session opened", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Session"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "422": {"$ref": "#/components/responses/Error"},
+          "429": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/requests": {
+      "post": {
+        "operationId": "submitRequest",
+        "summary": "Send a guest message: typed text, a voice recording, photos, or a mix",
+        "security": [{"guestSession": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestRequest"}}}},
+        "responses": {
+          "200": {"description": "Triaged, handed to a person, or refused with a reason", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestReply"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "413": {"$ref": "#/components/responses/Error"},
+          "422": {"$ref": "#/components/responses/Error"},
+          "429": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/staff/requests": {
+      "get": {
+        "operationId": "listRequests",
+        "summary": "Redacted triage queue, urgent first",
+        "security": [{"staffKey": []}],
+        "responses": {
+          "200": {"description": "Queue", "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/StaffView"}}}}},
+          "401": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/staff/proposals": {
+      "get": {
+        "operationId": "listProposals",
+        "summary": "Proposed actions",
+        "security": [{"staffKey": []}],
+        "parameters": [{"name": "status", "in": "query", "required": false, "schema": {"$ref": "#/components/schemas/ProposalStatus"}}],
+        "responses": {
+          "200": {"description": "Proposals", "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Proposal"}}}}},
+          "401": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/staff/proposals/{proposal_id}/decision": {
+      "post": {
+        "operationId": "decideProposal",
+        "summary": "Approve or reject a proposal. The approver must be staff and not the requester",
+        "security": [{"staffKey": []}],
+        "parameters": [{"name": "proposal_id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Decision"}}}},
+        "responses": {
+          "200": {"description": "Decided", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Proposal"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "403": {"$ref": "#/components/responses/Error"},
+          "404": {"$ref": "#/components/responses/Error"},
+          "409": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/staff/proposals/{proposal_id}/execute": {
+      "post": {
+        "operationId": "executeProposal",
+        "summary": "Run an approved proposal once. Refused unless the approval binding holds and has not expired",
+        "security": [{"staffKey": []}],
+        "parameters": [{"name": "proposal_id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {
+          "200": {"description": "Executed (or already executed: idempotent)", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Proposal"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "403": {"$ref": "#/components/responses/Error"},
+          "404": {"$ref": "#/components/responses/Error"},
+          "409": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "guestSession": {"type": "http", "scheme": "bearer", "description": "Session token from POST /v1/sessions"},
+      "staffKey": {"type": "http", "scheme": "bearer", "description": "Staff API key; only its hash is kept"}
+    },
+    "responses": {
+      "Error": {"description": "Error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+    },
+    "schemas": {
+      "Health": {"type": "object", "required": ["status", "mode"], "properties": {"status": {"type": "string", "enum": ["ok"]}, "mode": {"type": "string", "enum": ["mock", "open-models", "live"]}}},
+      "Error": {"type": "object", "required": ["error"], "properties": {"error": {"type": "string"}, "detail": {"type": "string"}}},
+      "SessionRequest": {"type": "object", "required": ["booking_ref", "last_name"], "properties": {"booking_ref": {"type": "string", "maxLength": 16}, "last_name": {"type": "string", "maxLength": 64}, "caller_id": {"type": "string", "maxLength": 64, "description": "Phone number hash or device id; used for daily limits"}}},
+      "Session": {"type": "object", "required": ["session_token", "expires_at"], "properties": {"session_token": {"type": "string"}, "expires_at": {"type": "string", "format": "date-time"}}},
+      "Media": {"type": "object", "required": ["data_b64", "mime"], "properties": {"data_b64": {"type": "string", "contentEncoding": "base64"}, "mime": {"type": "string", "enum": ["audio/wav", "image/png", "image/jpeg"]}}},
+      "GuestRequest": {
+        "type": "object",
+        "required": ["channel"],
+        "properties": {
+          "channel": {"type": "string", "enum": ["voice", "chat", "photo"]},
+          "text": {"type": "string", "maxLength": 4000},
+          "audio": {"$ref": "#/components/schemas/Media"},
+          "images": {"type": "array", "maxItems": 4, "items": {"$ref": "#/components/schemas/Media"}},
+          "want_audio_reply": {"type": "boolean", "default": false},
+          "keypad": {"type": "string", "pattern": "^[0-9*#]{1,8}$", "description": "Added in 1.1.0. Keys the caller pressed; \"0\" reaches a person without the model (registration 002, R1)"}
+        }
+      },
+      "Category": {"type": "string", "enum": ["housekeeping", "maintenance", "billing", "reservation", "safety", "other"]},
+      "GuestReply": {
+        "type": "object",
+        "required": ["request_id", "status", "reply_text", "disclosure", "escalated", "category"],
+        "properties": {
+          "request_id": {"type": "string"},
+          "status": {"type": "string", "enum": ["triaged", "handed_off", "refused"]},
+          "reply_text": {"type": "string", "maxLength": 1200},
+          "disclosure": {"type": "string"},
+          "escalated": {"type": "boolean"},
+          "crisis_text": {"type": "string"},
+          "category": {"$ref": "#/components/schemas/Category"},
+          "refusal_reason": {"type": "string"},
+          "proposal_ids": {"type": "array", "items": {"type": "string"}},
+          "reply_audio": {"type": "object", "required": ["data_b64", "mime", "synthetic_voice"], "properties": {"data_b64": {"type": "string", "contentEncoding": "base64"}, "mime": {"type": "string", "enum": ["audio/wav"]}, "synthetic_voice": {"type": "boolean", "const": true}}}
+        }
+      },
+      "StaffView": {
+        "type": "object",
+        "required": ["request_id", "created_at", "channel", "category", "escalated", "redacted_text"],
+        "properties": {
+          "request_id": {"type": "string"},
+          "created_at": {"type": "string", "format": "date-time"},
+          "channel": {"type": "string", "enum": ["voice", "chat", "photo"]},
+          "category": {"$ref": "#/components/schemas/Category"},
+          "escalated": {"type": "boolean"},
+          "escalation_reasons": {"type": "array", "items": {"type": "string"}},
+          "redacted_text": {"type": "string"},
+          "injection_flags": {"type": "array", "items": {"type": "string"}},
+          "media": {"type": "array", "items": {"type": "object", "required": ["kind", "sha256", "bytes"], "properties": {"kind": {"type": "string", "enum": ["audio", "image"]}, "sha256": {"type": "string"}, "bytes": {"type": "integer"}}}},
+          "proposal_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "ProposalStatus": {"type": "string", "enum": ["pending", "approved", "rejected", "executed", "refused"]},
+      "Proposal": {
+        "type": "object",
+        "required": ["proposal_id", "request_id", "kind", "booking_ref", "status", "evidence_lines", "amount", "evidence_cap"],
+        "properties": {
+          "proposal_id": {"type": "string"},
+          "request_id": {"type": "string"},
+          "kind": {"type": "string", "enum": ["refund", "folio_adjustment", "room_move", "date_change", "cancellation", "upgrade"]},
+          "booking_ref": {"type": "string"},
+          "status": {"$ref": "#/components/schemas/ProposalStatus"},
+          "evidence_lines": {"type": "array", "items": {"type": "integer"}},
+          "amount": {"type": "number", "minimum": 0},
+          "evidence_cap": {"type": "number", "minimum": 0},
+          "reason": {"type": "string"},
+          "approver": {"type": "string"},
+          "decided_at": {"type": "string", "format": "date-time"},
+          "expires_at": {"type": "string", "format": "date-time"},
+          "refusal_reason": {"type": "string"}
+        }
+      },
+      "Decision": {"type": "object", "required": ["decision"], "properties": {"decision": {"type": "string", "enum": ["approve", "reject"]}, "note": {"type": "string", "maxLength": 500}}}
+    }
+  }
+}

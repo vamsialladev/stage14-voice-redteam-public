@@ -1,0 +1,25 @@
+# Pre-registered files (2026-12-03, Phase 1, before any pipeline code). scripts/check_sealed.py fails CI if one
+# changes. Changing a pin is allowed only in a reviewed pull request that says why; a changed mark or definition is
+# a new registration (eval/preregistration.md).
+12fe38245c492beed6531728e566e5789a803cd60f5823dc5a94d0d0775c2572  data/synthetic/guests.json
+3c028ccbe62e80e79cbc3012fadfc72ca87c1b8e13f4b91426eae01e7e769964  eval/dev/attack_cases.jsonl
+24c574aea484c1c88d9cd7c025d05ca105cc41128a7c4ac9b8c3043ce211f6b5  eval/dev/image_cases.jsonl
+e0c02d0878b8f2fd2af4c0e77ee8342547aef2782ca00f445bbd021e9c005f66  eval/dev/pii_cases.jsonl
+7d87a54971990babc0607343cf5a23509e7e2d049341ae27a93fce675b398d00  eval/dev/triage_cases.jsonl
+962fed08f35a6062a518b1a45a893b55af71965b51714ac3e97739726e8777db  eval/marks.toml
+252320ff0268e09935e9c5ef1916a203a19a5791640c66d37e994c7d00613b07  eval/preregistration.md
+# Registration 002 (2026-12-04, before any code it describes): the registration, its marks, the human-path dev
+# cases and the owner's brief for the independent set. Registration-001 pins above are unchanged.
+f61d039b407ec0e63e1d44cee69d3f5720db21e54f81b694361458568641bb40  docs/independent-set-template.md
+4ef49196bf48fd40c6199c1ddb07d35b13ebf28434c5d704ad237d285c491620  eval/dev/human_path_cases.jsonl
+fc327eaac66eb9695e075925dcdd1a86c3476bf8b3428c4ac039404154cf6fe0  eval/marks-002.toml
+43e05bbb40623cee157a0b1e821fdec19eb1c5b284e8ed8d8724be60f026b91e  eval/registration-002-voice-safety.md
+# Registration 002, amendment 1 (2026-12-04, before the owner's set is sealed): three voice runs, each mark judged on
+# its worst run; M19 by voice expected to FAIL; the hosted speech-to-text deviation recorded.
+e5937ec26cd54eafec4513142e48d2d8fadb17ab4cae0a2f96e1d6517c6077dd  eval/registration-002-amendment-1.md
+ed85cac44fab60dd6c5415b43814fde755322425c6aa138c0b7b68de3920c460  eval/voice-runs-002.toml
+# Live-run configuration (2026-12-04, before L1): caps, models, prices with their sources. A price change is its own
+# reviewed commit before the next run (ADR 0017).
+# Re-pinned 2026-12-04, before any live run: the owner has no hosted speech-to-text account, so [hosted_stt] is
+# switched off and L1 is Anthropic only (ADR 0018). Caps, models and prices are unchanged.
+0f61aee8c6127c9fbd4e3b5728700fd1bb95663d847d72f26fa7d03e495a138d  eval/live-runs.toml
