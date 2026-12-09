@@ -1,5 +1,6 @@
-"""Stage 14 results explorer: the stored results, each with a Source button. Local only, not deployed.
+"""Stage 14 results explorer: the stored results, each with a Source button.
 
+Hosted on Streamlit Community Cloud from the public snapshot (main file explorer/streamlit_app.py, no secrets).
 No model is called, no key is read, nothing is stored. Every figure comes from `explorer/figures.toml`, which
 `guestvoice.results_explorer.problems()` checks against the committed files it quotes. Run it locally:
 
