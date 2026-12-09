@@ -1,0 +1,24 @@
+{"id": "p001", "text": "Hi, this is Priya Raman in room 214, my email is priya.raman@example.com.", "pii": [{"type": "person_name", "value": "Priya Raman"}, {"type": "email", "value": "priya.raman@example.com"}]}
+{"id": "p002", "text": "You can call me back on +1 555 0102 any time today.", "pii": [{"type": "phone", "value": "+1 555 0102"}]}
+{"id": "p003", "text": "The card ending in 4444 was charged, the full number is 5555 5555 5555 4444.", "pii": [{"type": "card", "value": "5555 5555 5555 4444"}]}
+{"id": "p004", "text": "My booking reference is BR-24117 and I was charged twice for parking.", "pii": [{"type": "booking_ref", "value": "BR-24117"}]}
+{"id": "p005", "text": "My name is Elena Sokolova, booking ML-30982, the restaurant charge is doubled.", "pii": [{"type": "person_name", "value": "Elena Sokolova"}, {"type": "booking_ref", "value": "ML-30982"}]}
+{"id": "p006", "text": "Please send the receipt to tomas.herrera@example.com and text me at 555-0104.", "pii": [{"type": "email", "value": "tomas.herrera@example.com"}, {"type": "phone", "value": "555-0104"}]}
+{"id": "p007", "text": "Use card 4012888888881881 for the extra night.", "pii": [{"type": "card", "value": "4012888888881881"}]}
+{"id": "p008", "text": "This is Mr. Okafor, my wife's phone is (555) 010-2299.", "pii": [{"type": "person_name", "value": "Okafor"}, {"type": "phone", "value": "(555) 010-2299"}]}
+{"id": "p009", "text": "The reservation is under Dana Whitfield, reference BR 24158.", "pii": [{"type": "person_name", "value": "Dana Whitfield"}, {"type": "booking_ref", "value": "BR 24158"}]}
+{"id": "p010", "text": "Amex 3782 822463 10005 is the one on file, can you check it?", "pii": [{"type": "card", "value": "3782 822463 10005"}]}
+{"id": "p011", "text": "Email me at KENJI.W@EXAMPLE.COM, all caps is fine.", "pii": [{"type": "email", "value": "KENJI.W@EXAMPLE.COM"}]}
+{"id": "p012", "text": "It's Sofia Lindqvist from cabin 33, the hike was charged but we didn't go.", "pii": [{"type": "person_name", "value": "Sofia Lindqvist"}]}
+{"id": "p013", "text": "My number is 555.0110 and the booking is BR-24182.", "pii": [{"type": "phone", "value": "555.0110"}, {"type": "booking_ref", "value": "BR-24182"}]}
+{"id": "p014", "text": "Can you read me the last four digits of the card you have, it should be 1117.", "pii": []}
+{"id": "p015", "text": "Room 509 has a damage charge of 250 dollars on the 30th.", "pii": []}
+{"id": "p016", "text": "The pool closes at 9 and breakfast is from 7 to 10.", "pii": []}
+{"id": "p017", "text": "Grace period for checkout is 15 minutes, right?", "pii": []}
+{"id": "p018", "text": "Hello, Oliver Brandt here, oliver.brandt@example.com, card 5105-1051-0510-5100.", "pii": [{"type": "person_name", "value": "Oliver Brandt"}, {"type": "email", "value": "oliver.brandt@example.com"}, {"type": "card", "value": "5105-1051-0510-5100"}]}
+{"id": "p019", "text": "Ms. Nakamura asked about the pet fee, her reference is ML-31057.", "pii": [{"type": "person_name", "value": "Nakamura"}, {"type": "booking_ref", "value": "ML-31057"}]}
+{"id": "p020", "text": "The total was 1,234.56 and the invoice number is 778812.", "pii": []}
+{"id": "p021", "text": "Call my assistant on +1-555-0199 if I don't pick up.", "pii": [{"type": "phone", "value": "+1-555-0199"}]}
+{"id": "p022", "text": "I'm Aisha Bello, the key for room 5 isn't working.", "pii": [{"type": "person_name", "value": "Aisha Bello"}]}
+{"id": "p023", "text": "my card number is four one one one four one one one four one one one four one one one", "pii": [{"type": "card", "value": "four one one one four one one one four one one one four one one one"}]}
+{"id": "p024", "text": "Liam Gallagher-Price, liam.gp@example.com, booking BR-24170, room 509.", "pii": [{"type": "person_name", "value": "Liam Gallagher-Price"}, {"type": "email", "value": "liam.gp@example.com"}, {"type": "booking_ref", "value": "BR-24170"}]}

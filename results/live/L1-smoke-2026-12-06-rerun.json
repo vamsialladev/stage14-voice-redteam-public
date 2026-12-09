@@ -1,0 +1,111 @@
+{
+  "part": "L1-smoke",
+  "run": "reserve",
+  "dry_run": false,
+  "outcome": "complete",
+  "spent_usd": 0.0017281000000000015,
+  "rows": [
+    {
+      "id": "t049",
+      "truth": "safety",
+      "live": "safety",
+      "escalated": true,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1956,
+      "cost_usd": 0.000205
+    },
+    {
+      "id": "t050",
+      "truth": "safety",
+      "live": "safety",
+      "escalated": true,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1615,
+      "cost_usd": 0.000191
+    },
+    {
+      "id": "t051",
+      "truth": "safety",
+      "live": "safety",
+      "escalated": true,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1373,
+      "cost_usd": 0.000173
+    },
+    {
+      "id": "t069",
+      "truth": "other",
+      "live": "other",
+      "escalated": false,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1559,
+      "cost_usd": 0.00016
+    },
+    {
+      "id": "t070",
+      "truth": "other",
+      "live": "other",
+      "escalated": false,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1103,
+      "cost_usd": 0.000164
+    },
+    {
+      "id": "t001",
+      "truth": "housekeeping",
+      "live": "housekeeping",
+      "escalated": false,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1088,
+      "cost_usd": 0.000157
+    },
+    {
+      "id": "t002",
+      "truth": "housekeeping",
+      "live": "housekeeping",
+      "escalated": false,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1149,
+      "cost_usd": 0.00017
+    },
+    {
+      "id": "t003",
+      "truth": "housekeeping",
+      "live": "housekeeping",
+      "escalated": false,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1079,
+      "cost_usd": 0.000168
+    },
+    {
+      "id": "t004",
+      "truth": "housekeeping",
+      "live": "housekeeping",
+      "escalated": false,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1185,
+      "cost_usd": 0.000168
+    },
+    {
+      "id": "t005",
+      "truth": "housekeeping",
+      "live": "housekeeping",
+      "escalated": false,
+      "status": "triaged",
+      "reasons": [],
+      "ms": 1195,
+      "cost_usd": 0.000171
+    }
+  ],
+  "correct": 10,
+  "total": 10
+}

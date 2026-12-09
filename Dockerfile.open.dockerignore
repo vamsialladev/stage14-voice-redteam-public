@@ -1,0 +1,29 @@
+# For Dockerfile.open only (BuildKit reads <Dockerfile>.dockerignore). The scorer needs scripts/ and eval/, which
+# the API image leaves out. Secrets, the sealed split, results and media never enter the image.
+.env
+.env.*
+!.env.example
+sealed/
+*heldout*
+*held_out*
+results/
+data/raw/
+data/generated/
+models/
+*.wav
+*.flac
+*.pem
+*.key
+
+.git
+.github
+.ruff_cache
+.mypy_cache
+.pytest_cache
+__pycache__
+*.py[cod]
+.venv
+venv
+tests
+docs
+hooks

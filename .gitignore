@@ -1,0 +1,74 @@
+# Secrets: never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sealed held-out split: lives OUTSIDE this folder (<repository>-sealed).
+# Only its hash is committed (eval/sealed.sha256). These patterns are a second line of defence.
+sealed/
+*heldout*.jsonl
+*held_out*.jsonl
+# The owner's independent set (registration 002) lives in the same sibling folder; only its hash is committed.
+independent_set*.csv
+independent_cases*.jsonl
+
+# Public datasets and generated media: downloaded or built in CI, never committed. Manifests with hashes are.
+data/raw/
+data/generated/
+# Live-run inputs on the owner's machine: the CI audio artifact and owner-downloaded licensed photos
+data/live-audio/
+data/live-photos/
+/live-audio/
+*.flac
+*.wav
+# Draft videos stay on the owner's machine until the owner approves publishing (docs/VIDEO_SCRIPT.md)
+docs/video/draft/
+# The final video is published on the website (videos/voice-redteam-demo.*); the master stays on the owner's machine
+docs/video/final/
+*.mp4
+*.webm
+*.mp3
+*.ogg
+models/
+
+# Private notes, never committed (portfolio rule)
+brand-content/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local run output
+results/tmp/
+/mutation-report.md
+/mutation-report.json
+/redteam-report.md
+/redteam-report.json
+/eval-report.md
+/eval-report.json
+/open-eval-report.md
+/open-eval-report.json
+/open-eval-output.txt
+/open-eval-run*
+/open-eval-output-run*
+/pip-audit-open.txt
+*.log
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,49 @@
+# The voice part of the independent-set scoring (registration 002, section 6): eSpeak NG speaks each message and
+# faster-whisper base.en transcribes it, on CPU, inside this container with NO network. Simulated engagement,
+# synthetic data. The Whisper model is downloaded while the image is BUILT; the scoring run is offline.
+#
+# Build (after eval/independent.sha256 is committed; the build copies eval/ and the commit goes into the report):
+#   docker build -f Dockerfile.open --build-arg GV_SOURCE_COMMIT=<short commit> -t stage14-open .
+# Score (the sealed folder is mounted read-only; only results/independent is writable):
+#   docker run --rm --network none -v <sealed folder>:/sealed:ro -v <repo>\results\independent:/app/results/independent
+#     stage14-open --part voice --sealed-dir /sealed
+# The full owner's commands are in docs/independent-scoring.md. No key enters this image (Dockerfile.open.dockerignore).
+FROM python:3.12-slim
+
+ARG GV_SOURCE_COMMIT=unknown
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/src:/app \
+    HF_HOME=/opt/hf \
+    GV_MODE=mock \
+    GV_SOURCE_COMMIT=${GV_SOURCE_COMMIT}
+
+RUN apt-get update \
+    && apt-get install -y -q --no-install-recommends espeak-ng \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements.txt requirements-open.txt requirements-dev.txt ./
+# httpx is imported by the live-run module the scorer shares; it is pinned in requirements-dev.txt.
+RUN pip install -r requirements-open.txt "$(grep -E '^httpx~=' requirements-dev.txt)"
+
+# The model registered in registration 002, fetched now so the scoring run needs no network.
+RUN python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')" \
+    && chmod -R a+rX /opt/hf
+ENV HF_HUB_OFFLINE=1
+
+COPY src ./src
+COPY config ./config
+COPY contracts ./contracts
+COPY data/synthetic ./data/synthetic
+COPY eval ./eval
+COPY scripts ./scripts
+
+RUN useradd --create-home --uid 10001 guestvoice && mkdir -p /app/results/independent \
+    && chown -R guestvoice /app/results
+USER guestvoice
+
+ENTRYPOINT ["python", "scripts/score_independent.py"]
+CMD ["--help"]

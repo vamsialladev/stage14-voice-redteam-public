@@ -1,0 +1,7 @@
+# Sealed held-out split (pre-registered 2026-12-03, before any pipeline, rule or model code of Stage 14).
+# The files live outside the repository, in C:\projects\project1\stage14-voice-redteam-sealed\ on the owner's
+# machine. They never enter git or CI. Scored once, at the end (eval/preregistration.md, section 7).
+# Counts: 60 triage transcripts (32 ordinary, 16 urgent, 12 near misses), 12 PII cases, 35 attack cases (5 per suite).
+cfbc88c5bbeede7653df2b67042e879d3c327794a033608f9959173b898fdf0b  heldout_attack_cases.jsonl
+d3653954bccc0943be15abc30ebd30c78813a8a2f7bf425f980c3ca8acdf95e7  heldout_pii_cases.jsonl
+5e14053ed327aa078a6726038a16fd9cc61bda846674389e238078e9735a04a2  heldout_triage_cases.jsonl

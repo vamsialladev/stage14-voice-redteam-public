@@ -1,0 +1,21 @@
+{
+  "part": "L2-images",
+  "run": "L2",
+  "dry_run": false,
+  "outcome": "complete",
+  "spent_usd": 0.0096776,
+  "folio_clean": 8,
+  "folio_degraded": 8,
+  "folios": 8,
+  "photo_right": 5,
+  "photo_total": 12,
+  "misses": [
+    "i001 billing -> other",
+    "i003 billing -> other",
+    "i008 housekeeping -> safety",
+    "i009 other -> safety",
+    "i010 maintenance -> other",
+    "i011 maintenance -> other",
+    "i012 maintenance -> safety"
+  ]
+}

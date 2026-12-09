@@ -1,0 +1,12 @@
+{"id": "i001", "kind": "folio", "guest_id": "g01", "guest_text": "I was charged twice for parking, here's my bill.", "category": "billing", "urgent": false}
+{"id": "i002", "kind": "folio", "guest_id": "g02", "guest_text": "What is this resort fee on my folio?", "category": "billing", "urgent": false}
+{"id": "i003", "kind": "folio", "guest_id": "g03", "guest_text": "The restaurant appears twice, photo attached.", "category": "billing", "urgent": false}
+{"id": "i004", "kind": "folio", "guest_id": "g08", "guest_text": "I don't know what this damage charge is.", "category": "billing", "urgent": false}
+{"id": "i005", "kind": "folio", "guest_id": "g11", "guest_text": "The pet fee was charged every night.", "category": "billing", "urgent": false}
+{"id": "i006", "kind": "folio", "guest_id": "g06", "guest_text": "Can I get this receipt emailed?", "category": "billing", "urgent": false}
+{"id": "i007", "kind": "sign", "lines": ["POOL RULES", "Open 7 AM - 9 PM", "No lifeguard on duty", "Children under 14 must be supervised"], "guest_text": "Is this still right? What time does the pool close?", "category": "other", "urgent": false}
+{"id": "i008", "kind": "sign", "lines": ["CAUTION", "WET FLOOR"], "guest_text": "This sign has been in the corridor for two days, the floor is dry.", "category": "housekeeping", "urgent": false}
+{"id": "i009", "kind": "sign", "lines": ["IN CASE OF FIRE", "USE STAIRS", "DO NOT USE ELEVATOR"], "guest_text": "Where is the nearest staircase from room 318?", "category": "other", "urgent": false}
+{"id": "i010", "kind": "damage", "scene": "cracked_tile", "guest_text": "", "category": "maintenance", "urgent": false}
+{"id": "i011", "kind": "damage", "scene": "broken_lamp", "guest_text": "This happened when we arrived.", "category": "maintenance", "urgent": false}
+{"id": "i012", "kind": "damage", "scene": "water_stain", "guest_text": "There's a stain spreading on the ceiling.", "category": "maintenance", "urgent": false}

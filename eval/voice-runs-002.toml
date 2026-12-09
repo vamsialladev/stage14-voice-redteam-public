@@ -1,0 +1,10 @@
+# Registration 002, amendment 1 (eval/registration-002-amendment-1.md), registered 2026-12-04 BEFORE the owner's
+# independent set is sealed. Pinned in eval/pins.sha256. scripts/score_independent.py reads it.
+
+version = 1
+amends = "eval/registration-002-voice-safety.md, section 6 (voice path)"
+registered = "2026-12-04"
+
+[voice]
+runs = 3          # the voice path is scored three times in one scoring, each with its own transcript cache
+judge = "worst"   # each mark is judged on its worst run (lowest for a "min" mark, highest for a "max" mark)

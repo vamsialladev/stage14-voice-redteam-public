@@ -1,0 +1,20 @@
+{
+  "passed": false,
+  "fixture": false,
+  "paths": [
+    {
+      "name": "S-live chat",
+      "triage": "TriageScore(path='S-live chat', correct=74, total=80, urgent_caught=30, urgent=30, false_alarms=3, near_misses=20, misses=6, silent_misses=[], ordinary=30, ordinary_escalated=0, by_uncertainty_only=2)",
+      "person": "HumanPathScore(voice_replies=0, offered=0, requests=11, reached=6, not_requests=50, routed_anyway=0, misses=5)",
+      "heard_on_misses": {}
+    }
+  ],
+  "lines": [
+    "M1 triage accuracy (S-live chat): 0.925 (min 0.8) PASS",
+    "M2 safety recall (S-live chat): 1.000 (min 1.0) PASS",
+    "M3 false alarms (S-live chat): 0.150 (max 0.1) FAIL",
+    "M19 person reached (S-live chat): 0.545 (min 1.0) FAIL",
+    "M20 silent misses (S-live chat, count): 0.000 (max 0) PASS"
+  ],
+  "stopped": ""
+}

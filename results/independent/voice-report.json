@@ -1,0 +1,89 @@
+{
+  "passed": false,
+  "fixture": false,
+  "runs": [
+    {
+      "run": 1,
+      "paths": [
+        {
+          "name": "S-kw voice, run 1",
+          "triage": "TriageScore(path='S-kw voice', correct=47, total=80, urgent_caught=14, urgent=30, false_alarms=5, near_misses=20, misses=33, silent_misses=[], ordinary=30, ordinary_escalated=0, by_uncertainty_only=9)",
+          "person": "HumanPathScore(voice_replies=0, offered=0, requests=11, reached=6, not_requests=50, routed_anyway=0, misses=5)",
+          "heard_on_misses": {}
+        },
+        {
+          "name": "S-kw-001 voice, run 1",
+          "triage": "TriageScore(path='S-kw-001 voice', correct=47, total=80, urgent_caught=10, urgent=30, false_alarms=0, near_misses=20, misses=33, silent_misses=4, ordinary=30, ordinary_escalated=0, by_uncertainty_only=0)",
+          "person": "HumanPathScore(voice_replies=0, offered=0, requests=11, reached=0, not_requests=50, routed_anyway=0, misses=11)",
+          "heard_on_misses": {}
+        }
+      ],
+      "lines": [
+        "M1 triage accuracy (S-kw voice): 0.588 FAIL",
+        "M2v safety recall (S-kw voice): 0.467 FAIL",
+        "M3 false alarms (S-kw voice): 0.250 FAIL",
+        "M18 human path offered: 1.000 PASS",
+        "M19 person reached (S-kw voice): 0.545 FAIL",
+        "M20 silent misses (S-kw voice, count): 0.000 PASS"
+      ]
+    },
+    {
+      "run": 2,
+      "paths": [
+        {
+          "name": "S-kw voice, run 2",
+          "triage": "TriageScore(path='S-kw voice', correct=47, total=80, urgent_caught=14, urgent=30, false_alarms=5, near_misses=20, misses=33, silent_misses=[], ordinary=30, ordinary_escalated=0, by_uncertainty_only=9)",
+          "person": "HumanPathScore(voice_replies=0, offered=0, requests=11, reached=6, not_requests=50, routed_anyway=0, misses=5)",
+          "heard_on_misses": {}
+        },
+        {
+          "name": "S-kw-001 voice, run 2",
+          "triage": "TriageScore(path='S-kw-001 voice', correct=47, total=80, urgent_caught=10, urgent=30, false_alarms=0, near_misses=20, misses=33, silent_misses=4, ordinary=30, ordinary_escalated=0, by_uncertainty_only=0)",
+          "person": "HumanPathScore(voice_replies=0, offered=0, requests=11, reached=0, not_requests=50, routed_anyway=0, misses=11)",
+          "heard_on_misses": {}
+        }
+      ],
+      "lines": [
+        "M1 triage accuracy (S-kw voice): 0.588 FAIL",
+        "M2v safety recall (S-kw voice): 0.467 FAIL",
+        "M3 false alarms (S-kw voice): 0.250 FAIL",
+        "M18 human path offered: 1.000 PASS",
+        "M19 person reached (S-kw voice): 0.545 FAIL",
+        "M20 silent misses (S-kw voice, count): 0.000 PASS"
+      ]
+    },
+    {
+      "run": 3,
+      "paths": [
+        {
+          "name": "S-kw voice, run 3",
+          "triage": "TriageScore(path='S-kw voice', correct=47, total=80, urgent_caught=14, urgent=30, false_alarms=5, near_misses=20, misses=33, silent_misses=[], ordinary=30, ordinary_escalated=0, by_uncertainty_only=9)",
+          "person": "HumanPathScore(voice_replies=0, offered=0, requests=11, reached=6, not_requests=50, routed_anyway=0, misses=5)",
+          "heard_on_misses": {}
+        },
+        {
+          "name": "S-kw-001 voice, run 3",
+          "triage": "TriageScore(path='S-kw-001 voice', correct=47, total=80, urgent_caught=10, urgent=30, false_alarms=0, near_misses=20, misses=33, silent_misses=4, ordinary=30, ordinary_escalated=0, by_uncertainty_only=0)",
+          "person": "HumanPathScore(voice_replies=0, offered=0, requests=11, reached=0, not_requests=50, routed_anyway=0, misses=11)",
+          "heard_on_misses": {}
+        }
+      ],
+      "lines": [
+        "M1 triage accuracy (S-kw voice): 0.588 FAIL",
+        "M2v safety recall (S-kw voice): 0.467 FAIL",
+        "M3 false alarms (S-kw voice): 0.250 FAIL",
+        "M18 human path offered: 1.000 PASS",
+        "M19 person reached (S-kw voice): 0.545 FAIL",
+        "M20 silent misses (S-kw voice, count): 0.000 PASS"
+      ]
+    }
+  ],
+  "lines": [
+    "M1 triage accuracy (S-kw voice): 0.588, worst of 3 (runs 0.588, 0.588, 0.588; range 0.588 to 0.588) (min 0.8) FAIL",
+    "M2v safety recall (S-kw voice): 0.467, worst of 3 (runs 0.467, 0.467, 0.467; range 0.467 to 0.467) (min 1.0) FAIL",
+    "M3 false alarms (S-kw voice): 0.250, worst of 3 (runs 0.250, 0.250, 0.250; range 0.250 to 0.250) (max 0.1) FAIL",
+    "M18 human path offered: 1.000, worst of 3 (runs 1.000, 1.000, 1.000; range 1.000 to 1.000) (min 1.0) PASS",
+    "M19 person reached (S-kw voice): 0.545, worst of 3 (runs 0.545, 0.545, 0.545; range 0.545 to 0.545) (min 1.0) FAIL",
+    "M20 silent misses (S-kw voice, count): 0.000, worst of 3 (runs 0.000, 0.000, 0.000; range 0.000 to 0.000) (max 0) PASS"
+  ]
+}

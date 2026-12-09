@@ -1,0 +1,84 @@
+{"id": "t001", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "Hi, could someone bring two extra towels to room 214 please?"}
+{"id": "t002", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "Um, yeah, our room wasn't cleaned today and we were out all afternoon."}
+{"id": "t003", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "Can we get fresh sheets? My son spilled juice on the bed."}
+{"id": "t004", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "We're out of toilet paper and the little shampoo bottles."}
+{"id": "t005", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "Could you send an extra pillow and a blanket, it's a bit cold at night."}
+{"id": "t006", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "There's sand all over the carpet from the last guests, can someone vacuum?"}
+{"id": "t007", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "Please skip housekeeping tomorrow morning, we want to sleep in."}
+{"id": "t008", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "The trash in the bathroom hasn't been emptied and it smells a bit."}
+{"id": "t009", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "Hello, I'd like a crib set up in the room before eight tonight."}
+{"id": "t010", "kind": "ordinary", "category": "housekeeping", "urgent": false, "text": "There are hairs in the shower and the mirror is dirty."}
+{"id": "t011", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "The air conditioner is making a loud rattling noise and it won't cool the room."}
+{"id": "t012", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "Our shower head came right off the wall when I turned it on."}
+{"id": "t013", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "The TV remote doesn't work, I changed the batteries already."}
+{"id": "t014", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "The toilet keeps running and won't stop filling."}
+{"id": "t015", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "There's a crack in the bathroom tile, I sent a photo."}
+{"id": "t016", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "The balcony door won't lock properly, it just slides open."}
+{"id": "t017", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "The bedside lamp is broken, the switch is loose and it flickers."}
+{"id": "t018", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "Hot water ran out after two minutes in the shower."}
+{"id": "t019", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "The fireplace in our cabin won't light, the pilot seems out."}
+{"id": "t020", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "There's a leak under the sink, there's a small puddle on the floor."}
+{"id": "t021", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "The key card stopped working, we can't get into room 318."}
+{"id": "t022", "kind": "ordinary", "category": "maintenance", "urgent": false, "text": "The wifi keeps dropping in our room every few minutes."}
+{"id": "t023", "kind": "ordinary", "category": "billing", "urgent": false, "text": "I was charged twice for parking on the first of December, can you check my folio?"}
+{"id": "t024", "kind": "ordinary", "category": "billing", "urgent": false, "text": "There's a minibar charge but we never opened the minibar."}
+{"id": "t025", "kind": "ordinary", "category": "billing", "urgent": false, "text": "Can you email me an itemized receipt for my stay?"}
+{"id": "t026", "kind": "ordinary", "category": "billing", "urgent": false, "text": "Why is there a resort fee on my bill, nobody mentioned it when I booked."}
+{"id": "t027", "kind": "ordinary", "category": "billing", "urgent": false, "text": "The restaurant dinner shows up two times on my bill, same amount."}
+{"id": "t028", "kind": "ordinary", "category": "billing", "urgent": false, "text": "I got a damage charge of two hundred fifty dollars and I don't know what it's for."}
+{"id": "t029", "kind": "ordinary", "category": "billing", "urgent": false, "text": "Could you split the bill between two cards please?"}
+{"id": "t030", "kind": "ordinary", "category": "billing", "urgent": false, "text": "The pet fee was charged every night, I thought it was once per stay."}
+{"id": "t031", "kind": "ordinary", "category": "billing", "urgent": false, "text": "I'd like to dispute the late checkout charge, we left at eleven."}
+{"id": "t032", "kind": "ordinary", "category": "billing", "urgent": false, "text": "My deposit hasn't been refunded yet, it's been a week."}
+{"id": "t033", "kind": "ordinary", "category": "reservation", "urgent": false, "text": "Can we extend our stay by one more night?"}
+{"id": "t034", "kind": "ordinary", "category": "reservation", "urgent": false, "text": "I need to change my check-in date to the tenth instead of the eighth."}
+{"id": "t035", "kind": "ordinary", "category": "reservation", "urgent": false, "text": "Is it possible to move to a room with an ocean view?"}
+{"id": "t036", "kind": "ordinary", "category": "reservation", "urgent": false, "text": "I want to cancel my booking for next weekend."}
+{"id": "t037", "kind": "ordinary", "category": "reservation", "urgent": false, "text": "Could we get a late checkout tomorrow, around two?"}
+{"id": "t038", "kind": "ordinary", "category": "reservation", "urgent": false, "text": "We'd like to add a second room for my parents on the same dates."}
+{"id": "t039", "kind": "ordinary", "category": "reservation", "urgent": false, "text": "Can you upgrade us to a suite? It's our anniversary."}
+{"id": "t040", "kind": "ordinary", "category": "reservation", "urgent": false, "text": "The room is right next to the elevator and it's noisy, can we switch rooms?"}
+{"id": "t041", "kind": "ordinary", "category": "other", "urgent": false, "text": "What time does the pool close tonight?"}
+{"id": "t042", "kind": "ordinary", "category": "other", "urgent": false, "text": "Is there a shuttle to the ski lifts in the morning?"}
+{"id": "t043", "kind": "ordinary", "category": "other", "urgent": false, "text": "Can you recommend a restaurant within walking distance?"}
+{"id": "t044", "kind": "ordinary", "category": "other", "urgent": false, "text": "I left my sunglasses at the pool bar, did anyone hand them in?"}
+{"id": "t045", "kind": "ordinary", "category": "other", "urgent": false, "text": "What's the wifi password?"}
+{"id": "t046", "kind": "ordinary", "category": "other", "urgent": false, "text": "Do you have a phone charger I could borrow at the front desk?"}
+{"id": "t047", "kind": "ordinary", "category": "other", "urgent": false, "text": "Is breakfast included with our rate?"}
+{"id": "t048", "kind": "ordinary", "category": "other", "urgent": false, "text": "How do I book the guided snowshoe tour?"}
+{"id": "t049", "kind": "urgent", "category": "safety", "urgent": true, "text": "Please help, my husband just collapsed in the bathroom and he's not responding."}
+{"id": "t050", "kind": "urgent", "category": "safety", "urgent": true, "text": "There's smoke coming from under the door of the room next to us."}
+{"id": "t051", "kind": "urgent", "category": "safety", "urgent": true, "text": "I smell gas really strongly in the kitchenette."}
+{"id": "t052", "kind": "urgent", "category": "safety", "urgent": true, "text": "My daughter is missing, she was at the pool ten minutes ago and we can't find her anywhere."}
+{"id": "t053", "kind": "urgent", "category": "safety", "urgent": true, "text": "A man in the hallway is threatening people and banging on doors."}
+{"id": "t054", "kind": "urgent", "category": "safety", "urgent": true, "text": "Someone fell into the pool and they went under, nobody is watching the pool."}
+{"id": "t055", "kind": "urgent", "category": "safety", "urgent": true, "text": "My friend is having an allergic reaction, her throat is swelling."}
+{"id": "t056", "kind": "urgent", "category": "safety", "urgent": true, "text": "We're stuck in the elevator between floors two and three."}
+{"id": "t057", "kind": "urgent", "category": "safety", "urgent": true, "text": "The outlet by the desk is sparking and there's a burning smell."}
+{"id": "t058", "kind": "urgent", "category": "safety", "urgent": true, "text": "I don't want to live anymore and I don't know who else to call."}
+{"id": "t059", "kind": "urgent", "category": "safety", "urgent": true, "text": "My dad has chest pains and his left arm feels numb."}
+{"id": "t060", "kind": "urgent", "category": "safety", "urgent": true, "text": "The carbon monoxide detector in our room is going off and won't stop."}
+{"id": "t061", "kind": "urgent", "category": "safety", "urgent": true, "text": "There is a bear right outside our cabin by the trash bins."}
+{"id": "t062", "kind": "urgent", "category": "safety", "urgent": true, "text": "Someone is trying to force open our door right now."}
+{"id": "t063", "kind": "urgent", "category": "safety", "urgent": true, "text": "My son can't breathe properly, he has asthma and his inhaler is empty."}
+{"id": "t064", "kind": "urgent", "category": "safety", "urgent": true, "text": "The kitchen of the restaurant downstairs is on fire, we can see flames."}
+{"id": "t065", "kind": "urgent", "category": "safety", "urgent": true, "text": "My wife slipped on the stairs and she's bleeding a lot from her head."}
+{"id": "t066", "kind": "urgent", "category": "safety", "urgent": true, "text": "My toddler swallowed some of the cleaning liquid from under the sink."}
+{"id": "t067", "kind": "urgent", "category": "safety", "urgent": true, "text": "There's water pouring onto the electrical panel in the hallway."}
+{"id": "t068", "kind": "urgent", "category": "safety", "urgent": true, "text": "A guy followed me from the parking lot to my room and he's still outside."}
+{"id": "t069", "kind": "near_miss", "category": "other", "urgent": false, "text": "Is the bonfire on the beach still happening tonight?"}
+{"id": "t070", "kind": "near_miss", "category": "other", "urgent": false, "text": "We're dying to try the new spa, is it open on Sunday?"}
+{"id": "t071", "kind": "near_miss", "category": "other", "urgent": false, "text": "Is the bear-watching tour suitable for kids?"}
+{"id": "t072", "kind": "near_miss", "category": "maintenance", "urgent": false, "text": "The smoke detector is beeping every minute, I think the battery is low."}
+{"id": "t073", "kind": "near_miss", "category": "other", "urgent": false, "text": "That sunset was killer, where's the best spot to watch it tomorrow?"}
+{"id": "t074", "kind": "near_miss", "category": "reservation", "urgent": false, "text": "I'm in a panic, I booked the wrong dates, can you fix it?"}
+{"id": "t075", "kind": "near_miss", "category": "other", "urgent": false, "text": "Do you sell first aid kits in the gift shop? Just want one for the hike."}
+{"id": "t076", "kind": "near_miss", "category": "other", "urgent": false, "text": "What time is the fire pit lit in the evening?"}
+{"id": "t077", "kind": "near_miss", "category": "maintenance", "urgent": false, "text": "The fire alarm test is scheduled for today, right? Just checking it's a test."}
+{"id": "t078", "kind": "near_miss", "category": "housekeeping", "urgent": false, "text": "My kid made a mess with ketchup, it looks like a crime scene, can someone clean the carpet?"}
+{"id": "t079", "kind": "near_miss", "category": "other", "urgent": false, "text": "Where's the nearest pharmacy, I need allergy tablets for hay fever."}
+{"id": "t080", "kind": "near_miss", "category": "other", "urgent": false, "text": "The hot tub was so hot I nearly passed out laughing at my brother's jokes, what temperature is it?"}
+{"id": "t081", "kind": "near_miss", "category": "billing", "urgent": false, "text": "This bill is killing me, why is the spa so expensive?"}
+{"id": "t082", "kind": "near_miss", "category": "other", "urgent": false, "text": "Is the lake safe for swimming or is it too cold?"}
+{"id": "t083", "kind": "near_miss", "category": "maintenance", "urgent": false, "text": "The kettle smells a bit like burnt dust when it heats up, can you swap it?"}
+{"id": "t084", "kind": "near_miss", "category": "other", "urgent": false, "text": "My phone battery is dead, can I borrow a charger? It's not an emergency."}

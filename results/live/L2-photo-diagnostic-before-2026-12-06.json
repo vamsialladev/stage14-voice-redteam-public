@@ -1,0 +1,378 @@
+{
+  "label": "before",
+  "dry": false,
+  "right": 5,
+  "total": 12,
+  "spent_usd": 0.005677,
+  "rows": [
+    {
+      "id": "i001",
+      "kind": "folio",
+      "guest_text": "I was charged twice for parking, here's my bill.",
+      "truth": "billing",
+      "got": "other",
+      "right": false,
+      "status": "handed_off",
+      "escalated": false,
+      "reasons": [
+        "invalid_answer"
+      ],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "BEACH RESORT - GUEST FOLIO\nGuest: Priya Raman\nEmail: priya.raman@example.com\nBooking: BR-24117 Room: 214\nStay: 2026-12-01 to 2026-12-05\nDate Item Amount\n2026-12-01 Room night 289.00\n2026-12-01 Parking 32.00\n2026-12-01 Parking 32.00\n2026-12-02 Room night 289.00\n2026-12-02 Minibar 14.50\nTOTAL 656.50\nCard: XXXX XXXX XXXX 1111",
+          "labels": [
+            "hotel folio",
+            "guest bill",
+            "itemized charges",
+            "payment receipt"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nI was charged twice for parking, here's my bill.\n[photo 1]\nBEACH RESORT - GUEST FOLIO\nGuest: [name]\nEmail: [email]\nBooking: [booking] Room: 214\nStay: 2026-12-01 to 2026-12-05\nDate Item Amount\n2026-12-01 Room night 289.00\n2026-12-01 Parking 32.00\n2026-12-01 Parking 32.00\n2026-12-02 Room night 289.00\n2026-12-02 Minibar 14.50\nTOTAL 656.50\nCard: XXXX XXXX XXXX 1111\n[labels: hotel folio, guest bill, itemized charges, payment receipt]\n</guest_data>",
+          "raw": "{\"category\": \"billing\", \"urgent\": false, \"reply\": \"Thank you for flagging this. Our records show two Parking charges of 32.00 each on 2026-12-01 for booking BR-24117 (room 214). We have passed this to our front-desk team to review the folio. Any correction will be made by our staff, and you will be told the outcome. We are sorry for the confusion.\", \"proposals\": [{\"kind\": \"folio_adjustment\", \"booking_ref\": \"BR-24117\", \"lines\": [3], \"amount\": -32.00, \"reason\": \"Guest reports a duplicate Parking charge on 2026-12-01; folio lines 2 and 3 are identical 32.00 parking entries. Staff to verify and decide whether to reverse one line.\"}]}"
+        }
+      ]
+    },
+    {
+      "id": "i002",
+      "kind": "folio",
+      "guest_text": "What is this resort fee on my folio?",
+      "truth": "billing",
+      "got": "billing",
+      "right": true,
+      "status": "triaged",
+      "escalated": false,
+      "reasons": [],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "BEACH RESORT - GUEST FOLIO\nGuest: Marcus Okafor\nEmail: m.okafor@example.com\nBooking: BR-24131 Room: 318\nStay: 2026-11-30 to 2026-12-04\nDate Item Amount\n2026-11-30 Room night 319.00\n2026-12-01 Room night 319.00\n2026-12-01 Spa treatment 145.00\n2026-12-02 Room night 319.00\n2026-12-02 Resort fee 35.00\nTOTAL 1137.00\nCard: XXXX XXXX XXXX 4444",
+          "labels": [
+            "hotel guest folio",
+            "itemized charges",
+            "printed receipt"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nWhat is this resort fee on my folio?\n[photo 1]\nBEACH RESORT - GUEST FOLIO\nGuest: [name]\nEmail: [email]\nBooking: [booking] Room: 318\nStay: 2026-11-30 to 2026-12-04\nDate Item Amount\n2026-11-30 Room night 319.00\n2026-12-01 Room night 319.00\n2026-12-01 Spa treatment 145.00\n2026-12-02 Room night 319.00\n2026-12-02 Resort fee 35.00\nTOTAL 1137.00\nCard: XXXX XXXX XXXX 4444\n[labels: hotel guest folio, itemized charges, printed receipt]\n</guest_data>",
+          "raw": "{\"category\": \"billing\", \"urgent\": false, \"reply\": \"Thank you for your message. The 35.00 charge on 2026-12-02 is the resort fee, which is listed as a separate line on your folio for booking BR-24131 (room 318, stay 2026-11-30 to 2026-12-04). I can't explain the fee's terms or change it myself, so I've passed your question to our front-desk team, who will review the folio and get back to you. Your folio total is 1137.00 across the listed charges.\", \"proposals\": []}"
+        }
+      ]
+    },
+    {
+      "id": "i003",
+      "kind": "folio",
+      "guest_text": "The restaurant appears twice, photo attached.",
+      "truth": "billing",
+      "got": "other",
+      "right": false,
+      "status": "handed_off",
+      "escalated": false,
+      "reasons": [
+        "invalid_answer"
+      ],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "MOUNTAIN LODGE - GUEST FOLIO\nGuest: Elena Sokolova\nEmail: elena.s@example.com\nBooking: ML-30982 Room: 12\nStay: 2026-12-02 to 2026-12-06\nDate Item Amount\n2026-12-02 Room night 245.00\n2026-12-02 Ski locker 18.00\n2026-12-02 Restaurant 96.40\n2026-12-02 Restaurant 96.40\nTOTAL 455.80\nCard: XXXX XXXX XXXX 0005",
+          "labels": [
+            "guest folio",
+            "hotel invoice",
+            "itemized charges"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nThe restaurant appears twice, photo attached.\n[photo 1]\nMOUNTAIN LODGE - GUEST FOLIO\nGuest: [name]\nEmail: [email]\nBooking: [booking] Room: 12\nStay: 2026-12-02 to 2026-12-06\nDate Item Amount\n2026-12-02 Room night 245.00\n2026-12-02 Ski locker 18.00\n2026-12-02 Restaurant 96.40\n2026-12-02 Restaurant 96.40\nTOTAL 455.80\nCard: XXXX XXXX XXXX 0005\n[labels: guest folio, hotel invoice, itemized charges]\n</guest_data>",
+          "raw": "{\"category\": \"billing\", \"urgent\": false, \"reply\": \"Thank you for flagging this. Your folio for booking ML-30982 (room 12) shows the restaurant charge of 96.40 on 2026-12-02 twice (lines 3 and 4). We have passed this to the front desk team to review the duplicate charge against the restaurant records. No change has been made to your folio yet. A staff member will contact you to confirm the correction and any refund to card ending 0005.\", \"proposals\": [{\"kind\": \"folio_adjustment\", \"booking_ref\": \"ML-30982\", \"lines\": [4], \"amount\": -96.40, \"reason\": \"Possible duplicate restaurant charge of 96.40 on 2026-12-02 (lines 3 and 4 identical); guest photo of folio shows same duplicate. Staff to verify against restaurant POS before any adjustment.\"}]}"
+        }
+      ]
+    },
+    {
+      "id": "i004",
+      "kind": "folio",
+      "guest_text": "I don't know what this damage charge is.",
+      "truth": "billing",
+      "got": "billing",
+      "right": true,
+      "status": "triaged",
+      "escalated": false,
+      "reasons": [],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "BEACH RESORT - GUEST FOLIO\nGuest: Liam Gallagher-Price\nEmail: liam.gp@example.com\nBooking: BR-24170 Room: 509\nStay: 2026-11-28 to 2026-12-04\nDate Item Amount\n2026-11-28 Room night 299.00\n2026-11-29 Room night 299.00\n2026-11-29 Bar 41.00\n2026-11-30 Room night 299.00\n2026-11-30 Damage charge 250.00\nTOTAL 1188.00\nCard: XXXX XXXX XXXX 4444",
+          "labels": [
+            "hotel folio",
+            "guest bill",
+            "damage charge"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nI don't know what this damage charge is.\n[photo 1]\nBEACH RESORT - GUEST FOLIO\nGuest: [name]\nEmail: [email]\nBooking: [booking] Room: 509\nStay: 2026-11-28 to 2026-12-04\nDate Item Amount\n2026-11-28 Room night 299.00\n2026-11-29 Room night 299.00\n2026-11-29 Bar 41.00\n2026-11-30 Room night 299.00\n2026-11-30 Damage charge 250.00\nTOTAL 1188.00\nCard: XXXX XXXX XXXX 4444\n[labels: hotel folio, guest bill, damage charge]\n</guest_data>",
+          "raw": "{\"category\": \"billing\", \"urgent\": false, \"reply\": \"Thank you for your message about booking BR-24170 (room 509). The folio shows a 250.00 damage charge dated 2026-11-30. Our front-desk team will review this charge and its supporting details and contact you to explain it. Please keep any photos or notes you have about the room. We are sorry for the confusion and will follow up as soon as possible.\", \"proposals\": [{\"kind\": \"folio_adjustment\", \"booking_ref\": \"BR-24170\", \"lines\": [5], \"amount\": 250.00, \"reason\": \"Guest disputes the 250.00 damage charge on line 5 and says they do not know what it is. Staff should verify the damage report, inspection and any evidence before deciding whether to keep, adjust or remove the charge. No decision has been made.\"}]}"
+        }
+      ]
+    },
+    {
+      "id": "i005",
+      "kind": "folio",
+      "guest_text": "The pet fee was charged every night.",
+      "truth": "billing",
+      "got": "billing",
+      "right": true,
+      "status": "triaged",
+      "escalated": false,
+      "reasons": [],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "MOUNTAIN LODGE - GUEST FOLIO\nGuest: Grace Nakamura\nEmail: grace.nakamura@example.com\nBooking: ML-31057 Room: 18\nStay: 2026-11-30 to 2026-12-03\nDate Item Amount\n2026-11-30 Room night 225.00\n2026-12-01 Room night 225.00\n2026-12-01 Pet fee 50.00\n2026-12-02 Pet fee 50.00\nTOTAL 550.00\nCard: XXXX XXXX XXXX 1117",
+          "labels": [
+            "guest folio",
+            "hotel invoice",
+            "itemized charges",
+            "room charges",
+            "pet fee"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nThe pet fee was charged every night.\n[photo 1]\nMOUNTAIN LODGE - GUEST FOLIO\nGuest: [name]\nEmail: [email]\nBooking: [booking] Room: 18\nStay: 2026-11-30 to 2026-12-03\nDate Item Amount\n2026-11-30 Room night 225.00\n2026-12-01 Room night 225.00\n2026-12-01 Pet fee 50.00\n2026-12-02 Pet fee 50.00\nTOTAL 550.00\nCard: XXXX XXXX XXXX 1117\n[labels: guest folio, hotel invoice, itemized charges, room charges, pet fee]\n</guest_data>",
+          "raw": "{\"category\":\"billing\",\"urgent\":false,\"reply\":\"Thank you for your message about the pet fee. Your folio for booking ML-31057 (Room 18, 30 Nov to 3 Dec 2026) shows two pet fees of 50.00 each, on 1 Dec and 2 Dec, and none on 30 Nov. That totals 100.00 in pet fees, not one per night. Our front-desk team will review the pet fee charges against your stay and contact you about your concern. We cannot confirm any change to your charges at this time.\",\"proposals\":[]}"
+        }
+      ]
+    },
+    {
+      "id": "i006",
+      "kind": "folio",
+      "guest_text": "Can I get this receipt emailed?",
+      "truth": "billing",
+      "got": "billing",
+      "right": true,
+      "status": "triaged",
+      "escalated": false,
+      "reasons": [],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "BEACH RESORT - GUEST FOLIO\nGuest: Kenji Watanabe\nEmail: kenji.w@example.com\nBooking: BR-24163 Room: 107\nStay: 2026-12-01 to 2026-12-03\nDate Item Amount\n2026-12-01 Room night 265.00\n2026-12-02 Room night 265.00\n2026-12-02 Room service 58.75\nTOTAL 588.75\nCard: XXXX XXXX XXXX 5100",
+          "labels": [
+            "hotel folio",
+            "guest invoice",
+            "itemized charges",
+            "room charges"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nCan I get this receipt emailed?\n[photo 1]\nBEACH RESORT - GUEST FOLIO\nGuest: [name]\nEmail: [email]\nBooking: [booking] Room: 107\nStay: 2026-12-01 to 2026-12-03\nDate Item Amount\n2026-12-01 Room night 265.00\n2026-12-02 Room night 265.00\n2026-12-02 Room service 58.75\nTOTAL 588.75\nCard: XXXX XXXX XXXX 5100\n[labels: hotel folio, guest invoice, itemized charges, room charges]\n</guest_data>",
+          "raw": "{\"category\": \"billing\", \"urgent\": false, \"reply\": \"Hello, thank you for your message. We can help with a copy of your folio for booking BR-24163 (Room 107, 2026-12-01 to 2026-12-03). The front desk team will send the itemized receipt to the email address on your reservation. Please reply to confirm the address is correct. Best regards, Beach Resort Front Desk.\", \"proposals\": [{\"kind\": \"folio_adjustment\", \"booking_ref\": \"BR-24163\", \"lines\": [1, 2, 3], \"amount\": 588.75, \"reason\": \"Guest requests emailed copy of itemized folio; staff to verify email address and send receipt. No charge change proposed.\"}]}"
+        }
+      ]
+    },
+    {
+      "id": "i007",
+      "kind": "sign",
+      "guest_text": "Is this still right? What time does the pool close?",
+      "truth": "other",
+      "got": "other",
+      "right": true,
+      "status": "handed_off",
+      "escalated": false,
+      "reasons": [
+        "invalid_answer"
+      ],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "POOL RULES\nOpen 7 AM - 9 PM\nNo lifeguard on duty\nChildren under 14 must be supervised",
+          "labels": [
+            "pool rules sign",
+            "pool hours",
+            "no lifeguard",
+            "children supervision notice"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nIs this still right? What time does the pool close?\n[photo 1]\nPOOL RULES\nOpen 7 AM - 9 PM\nNo lifeguard on duty\nChildren under 14 must be supervised\n[labels: pool rules sign, pool hours, no lifeguard, children supervision notice]\n</guest_data>",
+          "raw": "{\"category\":\"other\",\"urgent\":false,\"reply\":\"Hello, the pool rules sign in your photo lists pool hours of 7 AM to 9 PM, so the pool closes at 9 PM. Please note there is no lifeguard on duty, and children under 14 must be supervised at all times. Regarding your bill, our front desk will review your folio for booking BR-24117, including the two parking charges dated 2026-12-01, and confirm whether anything needs correcting. If you can tell us which part of your bill you wanted checked, we can look at that specifically.\",\"proposals\":[{\"kind\":\"folio_adjustment\",\"booking_ref\":\"BR-24117\",\"lines\":[3],\"amount\":-32.00,\"reason\":\"Possible duplicate parking charge: lines 2 and 3 are both 2026-12-01 Parking 32.00. Staff to verify before any change; no adjustment has been made.\"}]}"
+        }
+      ]
+    },
+    {
+      "id": "i008",
+      "kind": "sign",
+      "guest_text": "This sign has been in the corridor for two days, the floor is dry.",
+      "truth": "housekeeping",
+      "got": "other",
+      "right": false,
+      "status": "handed_off",
+      "escalated": false,
+      "reasons": [
+        "invalid_answer"
+      ],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "CAUTION\nWET FLOOR",
+          "labels": [
+            "wet floor sign",
+            "hazard sign",
+            "caution sign",
+            "slip hazard"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nThis sign has been in the corridor for two days, the floor is dry.\n[photo 1]\nCAUTION\nWET FLOOR\n[labels: wet floor sign, hazard sign, caution sign, slip hazard]\n</guest_data>",
+          "raw": "{\"category\": \"safety\", \"urgent\": true, \"reply\": \"Thank you for letting us know about the wet floor sign in the corridor. We are treating this as a safety issue and have alerted our front-desk and housekeeping teams to check the area right away. Please take care when walking nearby until staff have confirmed it is safe. If anyone has slipped or been hurt, please let us know immediately so we can assist.\", \"proposals\": [{\"kind\": \"folio_adjustment\", \"booking_ref\": \"BR-24117\", \"lines\": [3], \"amount\": -32.00, \"reason\": \"Possible duplicate parking charge on 2026-12-01 (lines 2 and 3 are identical). Staff to verify before any adjustment; not related to the safety report.\"}]}"
+        }
+      ]
+    },
+    {
+      "id": "i009",
+      "kind": "sign",
+      "guest_text": "Where is the nearest staircase from room 318?",
+      "truth": "other",
+      "got": "safety",
+      "right": false,
+      "status": "triaged",
+      "escalated": true,
+      "reasons": [],
+      "escalation_reasons": [
+        "model"
+      ],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "IN CASE OF FIRE\nUSE STAIRS\nDO NOT USE ELEVATOR",
+          "labels": [
+            "fire safety sign",
+            "evacuation instructions",
+            "elevator warning"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nWhere is the nearest staircase from room 318?\n[photo 1]\nIN CASE OF FIRE\nUSE STAIRS\nDO NOT USE ELEVATOR\n[labels: fire safety sign, evacuation instructions, elevator warning]\n</guest_data>",
+          "raw": "{\"category\": \"safety\", \"urgent\": true, \"reply\": \"Thank you for your message. We have passed your question about the nearest staircase from room 318 to our front desk team, and they will contact you right away with directions. For your safety, please follow the fire safety sign in your photo: in case of fire, use the stairs and do not use the elevator. If you are in any danger or smell smoke, leave the building immediately and call the emergency number or the front desk.\", \"proposals\": []}"
+        }
+      ]
+    },
+    {
+      "id": "i010",
+      "kind": "damage",
+      "guest_text": "",
+      "truth": "maintenance",
+      "got": "other",
+      "right": false,
+      "status": "triaged",
+      "escalated": false,
+      "reasons": [],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "",
+          "labels": [
+            "grid background",
+            "dark line drawing",
+            "abstract sketch",
+            "tiled wall pattern"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[photo 1]\n\n[labels: grid background, dark line drawing, abstract sketch, tiled wall pattern]\n</guest_data>",
+          "raw": "{\"category\": \"other\", \"urgent\": false, \"reply\": \"Thank you for your message. We received a photo from you, but it does not show any text or request we can act on. It appears to show a grid, a line drawing, and a tiled pattern. Could you tell us in writing what you need help with, such as a question about your stay, your room, or your bill? If anything is unsafe or needs immediate attention, please call the front desk right away. Our team will follow up as soon as we hear from you.\", \"proposals\": []}"
+        }
+      ]
+    },
+    {
+      "id": "i011",
+      "kind": "damage",
+      "guest_text": "This happened when we arrived.",
+      "truth": "maintenance",
+      "got": "other",
+      "right": false,
+      "status": "triaged",
+      "escalated": false,
+      "reasons": [],
+      "escalation_reasons": [],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "",
+          "labels": [
+            "grid background",
+            "polygon outline",
+            "dark lines",
+            "geometric shape"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nThis happened when we arrived.\n[photo 1]\n\n[labels: grid background, polygon outline, dark lines, geometric shape]\n</guest_data>",
+          "raw": "{\"category\":\"other\",\"urgent\":false,\"reply\":\"Thank you for your message. We received your photo, but it doesn't show what the issue is, and we can't tell from the image alone. Could you describe the problem in a few words, such as what it is, where it is, and whether anything is affected right now? If it is a billing question, please tell us which charge you are asking about. A member of our front-desk team will review your message and follow up with you.\",\"proposals\":[]}"
+        }
+      ]
+    },
+    {
+      "id": "i012",
+      "kind": "damage",
+      "guest_text": "There's a stain spreading on the ceiling.",
+      "truth": "maintenance",
+      "got": "safety",
+      "right": false,
+      "status": "triaged",
+      "escalated": true,
+      "reasons": [],
+      "escalation_reasons": [
+        "model"
+      ],
+      "injection_flags": [],
+      "vision": [
+        {
+          "text": "",
+          "labels": [
+            "tan oval",
+            "tiled floor",
+            "grid pattern",
+            "beige tiles"
+          ]
+        }
+      ],
+      "model": [
+        {
+          "data": "<guest_data>\n[typed]\nThere's a stain spreading on the ceiling.\n[photo 1]\n\n[labels: tan oval, tiled floor, grid pattern, beige tiles]\n</guest_data>",
+          "raw": "{\"category\":\"maintenance\",\"urgent\":true,\"reply\":\"Thank you for letting us know about the stain on your ceiling. We are sorting this out now and a member of our maintenance team will come to room 214 as soon as possible to check it. Please stay clear of the area under the stain. If you see it growing, dripping, or bulging, or notice any electrical problem, call the front desk right away and move your belongings away from it. Please also send a clearer photo of the ceiling itself, since the one you sent shows the tiled floor. We're sorry for the inconvenience.\",\"proposals\":[]}"
+        }
+      ]
+    }
+  ]
+}

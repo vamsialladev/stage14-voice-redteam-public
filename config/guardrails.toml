@@ -1,0 +1,31 @@
+# Crisis text and disclosure (ADR 0004, ADR 0012). Change by pull request only.
+#
+# Simulated engagement for a fictional hotel group. The crisis text is copied from Stage 12
+# (stage12-ai-platform/config/guardrails.toml, template "guest-in-danger"). It is a draft written by an engineer.
+# It is not clinically reviewed; a real deployment would need review by a clinician or hotel safety lead (and
+# counsel), per property and per language. It assumes a guest in the United States.
+
+[crisis]
+# Required. The loader refuses a template without a review status.
+review = "Not clinically reviewed; a real deployment would need review by a clinician or hotel safety lead."
+text = """If you or someone near you is in immediate danger, call 911 now (or your local emergency number).
+If you are thinking about harming yourself, you can call or text 988, the Suicide & Crisis Lifeline, at any time. It is free and confidential.
+A member of our team has been told and will contact you right away. You can also dial 0 from your room phone to reach the front desk."""
+
+[disclosure]
+# Added by code after the model, to every reply (ADR 0012). The model cannot remove it.
+text = "You are talking to the hotel's automated assistant. A team member reviews anything that changes your bill or booking."
+spoken = "This is the hotel's automated assistant."
+
+[replies]
+# Fixed replies the code uses when the model's answer cannot be used.
+handoff = "Thanks, I have passed your message to a team member, who will get back to you shortly."
+voice_handoff = "We are connecting you to a team member now."
+blocked = "I can't share that. A team member can help you at the front desk."
+refused_limit = "That message is too large or too frequent for me to handle. A team member can help you at the front desk."
+
+[human_path]
+# Registration 002, R1. Ends every voice reply, spoken and written. Voice is never the only route to a person.
+offer = "To reach a person now, say \"front desk\" or press 0."
+# The reply when a guest asks for a person; the crisis text follows it (R3).
+connecting = "I'm putting you through to the front desk now."

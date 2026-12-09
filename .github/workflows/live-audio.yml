@@ -1,0 +1,70 @@
+name: Live audio
+
+# Builds the audio for live run L1's hosted-transcriber test (ADR 0017): the dev cases spoken by eSpeak NG and the
+# pre-registered LibriSpeech test-clean sample (CC BY 4.0), as WAV files with a SHA-256 manifest. No key, no paid
+# call: the owner downloads the artifact and scripts/live_run.py checks every hash before a clip is sent.
+# Runs on demand only. Minutes count toward the stage cap.
+on:
+  workflow_dispatch:
+    inputs:
+      utterances:
+        description: "LibriSpeech utterances (the pre-registered sample is 200)"
+        default: "200"
+
+permissions:
+  contents: read
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  LIBRISPEECH_URL: https://openslr.trmal.net/resources/12/test-clean.tar.gz
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  audio:
+    name: Build the live-run audio
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: eSpeak NG
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends espeak-ng
+      - run: pip install -r requirements-open.txt
+      - name: Cache LibriSpeech test-clean
+        id: libri
+        uses: actions/cache@v6
+        with:
+          path: data/raw/LibriSpeech
+          key: librispeech-test-clean-v1
+      - name: Download LibriSpeech test-clean (CC BY 4.0) and record its hash
+        if: steps.libri.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p data/raw
+          curl -fsSL --retry 3 -o test-clean.tar.gz "$LIBRISPEECH_URL"
+          sha256sum test-clean.tar.gz | tee data/raw/test-clean.sha256
+          tar -xzf test-clean.tar.gz -C data/raw
+          mv data/raw/test-clean.sha256 data/raw/LibriSpeech/
+          rm test-clean.tar.gz
+      - name: Speak the dev cases and decode the LibriSpeech sample
+        env:
+          UTTERANCES: ${{ inputs.utterances }}
+        run: |
+          mkdir -p live-audio
+          PYTHONPATH="src:." python scripts/export_live_audio.py --librispeech data/raw/LibriSpeech/test-clean \
+            --utterances "$UTTERANCES" --out live-audio 2>&1 | tee live-audio/export-output.txt
+          cp data/raw/LibriSpeech/test-clean.sha256 live-audio/
+      # The artifact's root is the folder's contents: `gh run download <id> -n live-audio -D data/live-audio`.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: live-audio
+          path: live-audio/
+          retention-days: 30
