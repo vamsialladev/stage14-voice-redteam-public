@@ -36,6 +36,10 @@ Stage 14's stored results are of three kinds:
   and are not shown, so the explorer can go into a public snapshot without them.
 - **Local only.** Streamlit is in `requirements-explorer.txt`, which `requirements-dev.txt` includes, so CI renders
   every tab with AppTest. Nothing is deployed, and the page has no analytics, no sign-in and no model calls.
+- **Update 2026-12-09 (log row 50): hosted.** At the owner's request the explorer runs on Streamlit Community Cloud
+  from the public snapshot (https://stage14-voice-explorer.streamlit.app/), deployed by the owner with no secrets.
+  The host installs `explorer/requirements.txt` (Streamlit only); `.streamlit/config.toml` turns usage statistics
+  off. Still no analytics, no sign-in and no model calls; the page reads the committed files only.
 
 **Tradeoff.**
 

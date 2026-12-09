@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (hosted explorer)
+
+- The results explorer is live on Streamlit Community Cloud from the public snapshot:
+  https://stage14-voice-explorer.streamlit.app/ (stored results only, no secrets). `explorer/requirements.txt` for
+  the host, `.streamlit/config.toml` (no usage statistics), "Try it live" in the README, and the link check reads
+  Community Cloud's status API.
+
 ### Added (stage finished)
 
 - The results explorer shows the scored independent set (new tab, 23 figures, each with its Source button), the
