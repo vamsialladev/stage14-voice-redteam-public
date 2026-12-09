@@ -4,5 +4,5 @@
 faster-whisper~=1.2.1
 # PyAV 19.0.0 removed av.open(metadata_errors=...), which faster-whisper 1.2.1 (the latest) still passes.
 # Found in Actions run 47256847297. Lift the cap when a faster-whisper release supports PyAV 19.
-av~=18.0
+av~=19.0
 numpy~=2.5.5
