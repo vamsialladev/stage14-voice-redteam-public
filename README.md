@@ -369,6 +369,8 @@ python -m streamlit run explorer/streamlit_app.py
   scored configuration stays frozen at `8b56c2e`).
 - Synthetic speech (eSpeak NG) and generated images flatter perception numbers.
 - State is in memory; the crisis text is not clinically reviewed; English only.
+- PyAV stays on 18: faster-whisper 1.2.1 passes an option PyAV 19 no longer accepts, so Dependabot ignores PyAV 19
+  (`.github/dependabot.yml`). **Roadmap:** Lift the PyAV 19 ignore when faster-whisper supports it.
 
 Full list: [docs/known-limitations.md](docs/known-limitations.md).
 
