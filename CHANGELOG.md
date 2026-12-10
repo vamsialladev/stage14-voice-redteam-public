@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed (dependencies)
+
+- fastapi 0.165.2 and opentelemetry-api 1.46.1 (cap lifted), as merged in the public snapshot.
+- Dependabot ignores PyAV 19 only: faster-whisper 1.2.1 passes an option PyAV 19 no longer accepts. Roadmap: lift
+  the ignore when faster-whisper supports it.
+
 ### Added (hosted explorer)
 
 - The results explorer is live on Streamlit Community Cloud from the public snapshot:

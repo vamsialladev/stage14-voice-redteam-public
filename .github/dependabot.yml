@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
+    ignore:
+      # PyAV 19 only (other av updates still come): faster-whisper 1.2.1 passes an option PyAV 19 no longer
+      # accepts (av.open(..., metadata_errors=...)), so the open-model check fails (public Dependabot PR #4, closed
+      # 2026-12-10). Remove this ignore once faster-whisper supports PyAV 19 (README roadmap).
+      - dependency-name: "av"
+        versions: [">=19.0, <20.0"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
